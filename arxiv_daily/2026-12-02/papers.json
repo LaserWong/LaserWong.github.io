@@ -36,6 +36,72 @@
     "author_count": 2
   },
   {
+    "id": "2612.00027",
+    "category": "cond-mat",
+    "title": "Modeling DNA in Concentrated Salt Solutions: Impact of the Ion Force Field",
+    "abstract": "Counterions in ionophores are an integral part of non-canonical A and C forms of DNA, making solvent force field selection critical for analyzing transitions into these forms in concentrated aqueous salt solutions. In force fields commonly used in classical molecular dynamics, interactions between charged particles are overestimated, resulting in much lower simulated ion activity and osmotic pressure than in experiment and distorting DNA duplex behavior. To address the overestimation of cation-anion attraction, several force fields have been developed. We modeled concentrated solutions of LiCl, CsF, lithium acetate, and lithium dimethyl phosphate with seven force fields. We compared the osmotic pressures of the solutions, as well as the number of direct contacts between Li+ cations and dimethyl phosphate anions, with experimental data. Monatomic ion systems demonstrated that osmotic pressure errors arise not only from inaccurate ion-ion potentials but also from unphysical ion-water interactions. For lithium acetate and lithium dimethyl phosphate, following the Lorentz-Berthelot combining rules proved inadequate for all the force fields without charge scaling: the salt either crystallizes or exhibits a severely underestimated osmotic pressure. All dimethyl phosphate anions form direct contacts with lithium ions versus 27% experimentally. Conversely, modifying ion-ion interactions to reproduce the experimental osmotic pressure of lithium acetate nearly eliminated direct cation-anion contacts. With two force fields representing these two limiting cases of interactions between cations and DNA phosphate groups, we simulated a DNA duplex in a concentrated LiCl solution. Excessive direct Li+ - phosphate contacts untwisted the helix into an A-like form, whereas their absence overtwisted the helix into a C-like form, consistent with experiment.",
+    "url": "https://arxiv.org/abs/2612.00027",
+    "type": "理论+数值",
+    "summary": "1. 作者通过七种溶剂力场的盐溶液基准测试与DNA分子动力学模拟，考察浓盐中离子配位对双螺旋构象的影响。\n2. 在OL24模型的4.4 M LiCl中，过强的锂—磷酸直接接触使DNA趋向A型，NBFIX抑制直接接触后使其趋向C型，扭转角分别为32.7°和35.7°。\n3. 两种再现乙酸锂渗透压的力场给出的磷酸二甲酯直接接触比例约为2%（实验为27%），表明溶液热力学与局部配位须联合检验。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00027",
+    "fulltext_chars": 84396,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Ivan A. Strelnikov"
+      },
+      {
+        "name": "Elena A. Zubova"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Ivan A. Strelnikov"
+      },
+      {
+        "name": "Elena A. Zubova"
+      }
+    ],
+    "author_count": 2
+  },
+  {
+    "id": "2612.00028",
+    "category": "cond-mat",
+    "title": "Linearly stabilizing polar stress drives hyperchaos scaling with defects in active fluids",
+    "abstract": "Active fluids of filaments and motors become chaotic as topological defects proliferate, but which terms of their hydrodynamics control that chaos is unclear. Polar active fluids carry two couplings that nematic ones lack: self-advection and a polar active stress. The polar stress is routinely neglected. It is higher order in gradients, absent from the instability threshold, and lowers every oblique growth rate. Here we show that near onset it nonetheless decides the dynamics. In a two-dimensional contractile polar fluid, it turns quasiperiodic flow into hyperchaos by withdrawing energy from ordered regions and depositing it in defect cores; self-advection, the coupling usually retained, does not. The chaos is extensive. As the domain grows from 3 to 21 defects, the number of positive Lyapunov exponents rises from 2 to 24, about one per defect beyond the smallest domain. Counting defects, routine in experiments, therefore estimates how many unstable directions active turbulence has.",
+    "url": "https://arxiv.org/abs/2612.00028",
+    "type": "理论",
+    "summary": "1. 作者通过数值模拟与李雅普诺夫谱分析，揭示近失稳阈值的二维收缩型极性活性流体中，极性活性应力控制混沌的机制。\n2. 降低斜向模线性增长率的极性应力从有序区抽取能量并向缺陷核注能，将准周期流转变为超混沌。\n3. 随区域扩大，缺陷数由3增至21、正指数由2增至24，较大系统中两者密度近似相等，表明混沌具有广延性，并为由缺陷计数估计不稳定方向数提供依据。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00028",
+    "fulltext_chars": 39059,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Zhenlu Cui"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Zhenlu Cui"
+      }
+    ],
+    "author_count": 1
+  },
+  {
     "id": "2612.00030",
     "category": "cond-mat",
     "title": "Highly charged ion channels: A Poisson-Nernst-Planck model study of flux suppression and selectivity",
@@ -82,6 +148,36 @@
       }
     ],
     "author_count": 4
+  },
+  {
+    "id": "2612.00034",
+    "category": "cond-mat",
+    "title": "KiriSMILES: a line notation and open platform for kirigami design, simulation, and AI agents",
+    "abstract": "Kirigami metamaterials, thin sheets architected with patterns of cuts, display a wide range of mechanical properties and have found many applications. Their designs, however, are typically shared as figures, design-specific parameters, or cut files, which makes them hard to compare, reuse, or collect into data sets. Motivated by the role of line notations such as SMILES in chemistry, we introduce KiriSMILES (kirigami simplified metamaterial-input line-entry system), a framework that encodes a kirigami cut pattern as a short string and computes its mechanical response from that string. In analogy with a crystal described by a Bravais lattice and a basis, a string describes a pattern as a motif of cuts repeated on a lattice, or as pieces combined by symmetry operations; every string maps to a well-defined finite pattern that can be checked for validity and assigned a canonical identity. We also introduce an open, end-to-end platform that writes and checks strings, generates figures and meshes, runs finite element simulations with FEniCSx through a job scheduler, exports designs to physics engines such as MuJoCo, and exposes these tools to AI agents through the Model Context Protocol (MCP). To demonstrate the framework, we encode 20 representative published designs, from single slits to hierarchical cuts, kirigami skins, multistable metamaterials, and kirigami shells, as strings, and show that their simulated responses are consistent with published experiments and simulations. KiriSMILES and its platform give researchers and engineers a common language for describing, storing, and simulating kirigami designs, and provide a foundation for surrogate modeling and inverse design.",
+    "url": "https://arxiv.org/abs/2612.00034",
+    "type": "理论+数值",
+    "summary": "1. 为统一关联剪纸超材料的切口几何与力学响应，作者以晶格基元和对称操作构建KiriSMILES字符串语言，并集成几何校验、设计标识与开源板壳有限元求解。\n2. 框架编码20种文献设计并复现典型屈曲和致动响应，弱非线性分析仅用线性求解获得单缝初始后屈曲振幅系数，与非线性模拟相差不足5%。\n3. 统一编码及按几何标识存取响应，使设计能够比较与复用，为共享数据库、代理模型和逆向设计提供基础。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00034",
+    "fulltext_chars": 194484,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Paul Z. Hanakata"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Paul Z. Hanakata"
+      }
+    ],
+    "author_count": 1
   },
   {
     "id": "2612.00051",
@@ -432,6 +528,42 @@
     "author_count": 3
   },
   {
+    "id": "2612.00162",
+    "category": "cond-mat",
+    "title": "Irreversibility of Learning: Monotonicity Theorems for Universal Quantities under Measurement-Induced RG flow",
+    "abstract": "General, well known non-perturbative monotonicity theorems, such as Zamolodchikov's c-theorem in 2D and the Affleck-Ludwig g-theorem for boundaries, exist for translationally invariant systems, which impose fundamental constraints on global phase diagrams by identifying universal quantities that decrease upon renormalization group (RG) flow. These theorems, however, do not apply in the absence of translational symmetry. Very recently, the present authors identified two analogous monotonicity theorems in systems where translational invariance is broken by the randomness of measurement outcomes characterized by the Born (quantum)/Bayes (classical) rule. Here, we obtain a most general form of these recently proven c-effective ($c_{\\text{eff}}$) and g-effective ($g_{\\text{eff}}$) theorems for (2+0)D classical Bayesian inference problems and (1+1)D quantum critical ground states under measurements. In particular, we show non-perturbatively that the universal quantities $c_{\\text{eff}}$ and $g_{\\text{eff}}$ always decrease in these setups along any relevant RG flow induced by a change in the measurement strength, without the restriction to RG flows starting at unmeasured critical points. Furthermore, we present an additional monotonicity theorem for measurements performed on (2+1)D quantum critical ground states, the \"b-effective\" theorem, where we prove non-perturbatively that the universal effective \"b-anomaly\" ($b_{\\text{eff}}$) always decreases upon measurement-induced RG flow. In all three theorems, the universal quantity that decreases upon RG flow characterizes the finite-size scaling of the Shannon entropy of the measurement record. In particular, the decrease of the universal quantities established by our theorems demonstrates the irreversibility of these RG flows which capture the change of our long-length-scale knowledge of the many-body system upon measurement, i.e. upon learning.",
+    "url": "https://arxiv.org/abs/2612.00162",
+    "type": "理论+数值",
+    "summary": "1. 针对测量随机性下重整化群流的不可逆性，作者在副本方法有效和单参数标度假设下，非微扰证明了改变测量强度诱导的相关流的单调性定理。\n2. 二维经典贝叶斯推断的有效中心荷与(1+1)维量子临界基态的有效边界熵沿流单调不增，起点涵盖已测量临界点，且(2+1)维量子临界基态的有效b反常满足红外值不大于紫外值。\n3. 这些量刻画测量记录香农熵的普适有限尺寸项，其单调性确立了相应长尺度学习过程的不可逆性，并约束测量系统的全局临界相图。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00162",
+    "fulltext_chars": 93443,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Rushikesh A. Patil"
+      },
+      {
+        "name": "Andreas W. W. Ludwig"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Rushikesh A. Patil"
+      },
+      {
+        "name": "Andreas W. W. Ludwig"
+      }
+    ],
+    "author_count": 2
+  },
+  {
     "id": "2612.00165",
     "category": "cond-mat",
     "title": "Enhancement of magnon-mediated nodal topological superconductivity in antialtermagnets",
@@ -582,6 +714,90 @@
     "author_count": 2
   },
   {
+    "id": "2612.00425",
+    "category": "cond-mat",
+    "title": "From Disorder to Crystal: Goal-Conditioned Reinforcement Learning for Inverse Design of Binary Colloidal Structures",
+    "abstract": "Colloidal self-assembly offers a scalable route to materials whose properties emerge from their structure. Yet, designing pair potentials that reliably assemble a target crystal remains challenging. The mapping from interaction parameters to assembled structure is highly nonlinear, and the outcome depends on both thermodynamic stability and kinetic accessibility. Here, we introduce a goal-conditioned reinforcement learning (GCRL) framework in which an agent designs modified Lennard-Jones pair potentials, inspired by DNA-functionalized particle interactions. The agent receives a sparse, binary reward based only on whether the target structure assembles. It uses hindsight experience replay to also learn from runs that yield a non-target crystal, by relabeling them as successful examples of the crystal they did produce. We validate the framework on seven binary colloidal crystals spanning two and three dimensions: square single stripe, binary triangular kagome, square, open honeycomb, simple cubic, cubic diamond, and body-centered cubic. GCRL converges in all independent training runs for every target structure, and the designed potentials realize the structures in larger validation simulations for number densities from 1/4 to 4 times the training density. Without a physics-based initial guess, GCRL converges for cubic diamond and square single stripe, whereas relative-entropy minimization reaches neither target and the neuroevolution of augmenting topologies method converges for neither. For most targets, the designed like-particle range matches the like-neighbor distance of the lattice, as in earlier relative-entropy designs. By discovering simple, experimentally motivated pair potentials for diverse binary crystals, GCRL brings inverse design a step closer to the laboratory synthesis of colloidal superlattices.",
+    "url": "https://arxiv.org/abs/2612.00425",
+    "type": "数值",
+    "summary": "1. 针对从无序态组装目标二元胶体晶体的逆设计，作者以结晶成败为奖励，结合事后经验回放，用目标条件强化学习优化各向同性单阱对势。\n2. 七类二维及三维目标的各五次训练均在66轮内收敛，所获势在训练密度1/4至4倍的大体系验证中实现组装，其中金刚石呈立方与六方多型共存。\n3. 同类近邻间距为多数目标的相互作用尺度提供设计依据，且六类结构在同类吸引强于异类吸引时仍能经冷却组装，拓展了可用的吸引强度比范围。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00425",
+    "fulltext_chars": 111411,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Harry Papargyriou"
+      },
+      {
+        "name": "Ryan Soucek"
+      },
+      {
+        "name": "Beth Hsiao-Yen Wei"
+      },
+      {
+        "name": "Jeetain Mittal"
+      },
+      {
+        "name": "Ali Mesbah"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Harry Papargyriou"
+      },
+      {
+        "name": "Ryan Soucek"
+      },
+      {
+        "name": "Beth Hsiao-Yen Wei"
+      },
+      {
+        "name": "Jeetain Mittal"
+      },
+      {
+        "name": "Ali Mesbah"
+      }
+    ],
+    "author_count": 5
+  },
+  {
+    "id": "2612.00441",
+    "category": "cond-mat",
+    "title": "Charged Colloidal Crystals as a Third Soft-Matter Brazovskii Platform",
+    "abstract": "The Brazovskii mechanism describes fluctuation-induced first-order transitions associated with soft modes on a finite-wave-vector shell. Here we derive a Gaussian shell-softening kernel for charged colloidal crystals from screened electrostatic softening and nonlocal elastic rigidity, using the scalar dilation field $\\theta=\\nabla\\cdot\\mathbf u$ as the order parameter. A finite-range central-force lattice supplies the positive strain-gradient term, and Gaussian integration of the electrostatic field supplies the screened softening term. The kernel reaches its Gaussian spinodal at $\\xi_c=(1+\\sqrt{\\gamma})^2$ and yields the onset period $L\\approx2\\pi\\sqrt{\\ell\\lambda_D}$. The structure-factor width scales as $(\\xi_c-\\xi)^{1/2}$; a full-kernel numerical fit over a finite interval gives exponent $0.502$. The same kernel predicts a Fisher--Widom boundary and explicit oscillation and decay wave vectors. Peak position, peak width, and real-space decay are therefore related experimental probes of one microscopic action. Since particle charge, ionic strength, and lattice interactions provide distinct controls, these results establish charged colloidal crystals as a third soft-matter Brazovskii platform alongside liquid crystals and block copolymers.",
+    "url": "https://arxiv.org/abs/2612.00441",
+    "type": "理论+数值",
+    "summary": "1. 作者以标量膨胀为序参量，推导带电胶体晶体中屏蔽静电软化与非局域弹性竞争产生有限波矢软模壳的高斯理论。\n2. 起始周期约为弹性梯度长度与德拜长度几何平均的2π倍，结构因子峰宽的渐近临界指数为1/2，完整核的有限区间数值拟合得0.502。\n3. 同一核还确定关联由单调衰减转为阻尼振荡的边界，使峰位、峰宽和实空间衰减成为联合检验这一可调Brazovskii平台的探针。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "pdf",
+    "fulltext_url": "https://arxiv.org/pdf/2612.00441",
+    "fulltext_chars": 16846,
+    "fulltext_pages": 5,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Hao Wu"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Hao Wu"
+      }
+    ],
+    "author_count": 1
+  },
+  {
     "id": "2612.00444",
     "category": "cond-mat",
     "title": "Explicitly correlated Gaussian approach to the one-dimensional hydrogen chain: pairing, correlation, and the crossover from free-electron-like to Mott-like behavior",
@@ -616,6 +832,48 @@
       }
     ],
     "author_count": 2
+  },
+  {
+    "id": "2612.00460",
+    "category": "cond-mat",
+    "title": "Benchmarking sample-based Krylov quantum diagonalization for Hubbard models on near-term superconducting quantum computers",
+    "abstract": "Quantum computing offers promising routes towards solving interacting many-body problems at scales beyond the reach of conventional computational methods. Sample-based Krylov Quantum Diagonalization (SKQD) has recently emerged as a hybrid quantum algorithm suitable for lattice models, and has been successfully applied to quantum spin and Schwinger models. We present a systematic benchmarking study of SKQD applied to the half-filled one-dimensional Fermi-Hubbard model, using IBM superconducting quantum devices. For system sizes up to ten electron sites (20 qubits), we benchmark the SKQD ground state energy against classical Lanczos diagonalization, finding agreement within numerical precision at small sizes when the dimension of the sampled subspace is equal to the dimension of the entire Hilbert space. From state-vector simulations, we recover 97% of the ground-state energy while diagonalizing in a subspace half the size of the full Hilbert space for the 8-site lattice chain. Using quantum hardware, the same sized subspace recovers only 83%. This 14-percentage-point hardware gap widens with system size as circuit depth and noise grow. Using Approximate Quantum Compilation to reduce the number of two-qubit gates, we show that shallower circuits improve convergence toward the exact ground-state energy as the subspace dimension increases. Based on hardware analysis, we construct a scalability forecast for Fermi-Hubbard quantum simulation, providing a concrete road map toward quantum advantage for correlated-electron materials.",
+    "url": "https://arxiv.org/abs/2612.00460",
+    "type": "实验",
+    "summary": "1. 作者在最多20个超导量子比特上，基准测试了采样式Krylov量子对角化对半填充、U/t=4的一维Hubbard链基态能量的精度与子空间压缩能力。\n2. 八格点链采用对称扇区约一半维度时，无噪声与硬件计算的能量相对误差分别约为3%和17%，近似量子编译减少双比特门数并改善了十格点硬件计算的收敛。\n3. 本研究中精确能量的恢复需要采遍完整对称扇区，揭示了该混合方法在精确求解中面临的经典对角化瓶颈。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00460",
+    "fulltext_chars": 61910,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Matthew Bruenning"
+      },
+      {
+        "name": "Amarnath Chakraborty"
+      },
+      {
+        "name": "Pontus Laurell"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Matthew Bruenning"
+      },
+      {
+        "name": "Amarnath Chakraborty"
+      },
+      {
+        "name": "Pontus Laurell"
+      }
+    ],
+    "author_count": 3
   },
   {
     "id": "2612.00466",
@@ -756,6 +1014,36 @@
     "author_count": 2
   },
   {
+    "id": "2612.00569",
+    "category": "cond-mat",
+    "title": "Exponential Thickness Scaling of Electrical Transport Under Extreme Confinement: Implications for Ultrathin MoSi Devices",
+    "abstract": "Electrical resistance in nanometric conductors can increase more rapidly than the geometric inverse-thickness law or conventional surface-scattering models suggest. We examine whether an inverse-square-root exponential factor, previously developed for confined semiconductor transport, provides a useful common description of the resistance upturn in ultrathin amorphous MoSi films relevant to superconducting nanowire devices. A reciprocal-space state-counting model gives a confinement-induced energy scale proportional to the inverse square root of thickness; an additional activated-carrier assumption yields exponential resistivity for semiconductors, but not automatically for degenerate metals. Reanalysis of publicly available room-temperature MoSi measurements on three substrates gives a shared smooth-crossover fit with exponent coefficient C = 6.19 nm^(1/2) and crossover thickness d_c = 1.66 nm. The fit reduces the logarithmic residual relative to geometric and power-law descriptions. However, a smooth exponential in inverse thickness fits almost equally well, so the particular exponent is not identified by these data alone. We introduce a dimensionless resistance penalty and local scaling exponent to quantify device implications, while distinguishing normal-state transport from superconducting kinetic-inductance predictions. Comparisons with previously published Si and Au results suggest a possible cross-material functional scaling, not a proven universal microscopic mechanism.",
+    "url": "https://arxiv.org/abs/2612.00569",
+    "type": "理论",
+    "summary": "1. 针对超薄非晶MoSi电阻的急升，作者重析三种衬底上的已发表室温数据，检验电阻率的exp(C/√d)型平滑交叉标度。\n2. 共享参数拟合将对数残差均方根从幂律的0.403降至0.159，exp(B/d)模型精度相当，现有数据未能区分两种指数形式。\n3. 模型预言1纳米处方阻的局域厚度指数约为4.05，为量化超薄器件输运对厚度不均匀性的敏感性提供了指标。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00569",
+    "fulltext_chars": 24470,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Alessio Zaccone"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Alessio Zaccone"
+      }
+    ],
+    "author_count": 1
+  },
+  {
     "id": "2612.00635",
     "category": "cond-mat",
     "title": "Orbital contribution to the inverse Faraday effect of metals from the modern theory of orbital magnetization",
@@ -832,6 +1120,36 @@
       }
     ],
     "author_count": 4
+  },
+  {
+    "id": "2612.00718",
+    "category": "cond-mat",
+    "title": "Direct interferometric measurement of a quantized rank-3 many-body twist invariant across a magnetization-plateau transition",
+    "abstract": "The Hida-Affleck ring is a frustrated spin-1/2 Heisenberg chain between the J1-J2 chain and a sum of four-spin projectors. Its one-third magnetization plateau holds two gapped phases with the same magnetization, period, and quantum numbers. In both phases the low-energy space is a three-state multiplet. The twist phase of an arbitrary single state does not distinguish them, because the choice of one state in the multiplet is a choice of basis. We use instead the rank-3 twist invariant, the phase of the determinant of the twist operator projected onto the multiplet. Among the invariants of this form built from translation eigenstates, an exact translation identity makes the three-state determinant the first that does not vanish. We find that lattice inversion pins it to one of two values that differ by pi and reduces it to the twist phase of one eigenstate of the multiplet. We measure the invariant on IBM superconducting processors at L = 6, 12, and 18 with an interferometer in which an ancilla qubit controls the twist and not the state preparation. At L = 6 all nine complex entries of the projected twist are read by interference along the interpolation between the two phases, and the entry that connects the two degenerate states of the multiplet falls to the level set by the finite number of shots at the finite-size transition. At L = 12 and 18 one uncontrolled state-preparation circuit prepares that eigenstate, and one overlap per coupling gives the invariant. The quantized jump of the invariant across the plateau transition is resolved at each size.",
+    "url": "https://arxiv.org/abs/2612.00718",
+    "type": "实验",
+    "summary": "1. 针对Hida–Affleck环三分之一磁化平台上常规量子数相同的两相，作者以三态低能空间中投影扭转算符的行列式相位构造了基底无关的三阶不变量。\n2. 反演对称性固定归一化相位为0或π，6、12、18格点超导实验均分辨出跨相变的π跃迁，其中后两者仅需单态扭转重叠。\n3. 该测量实现了无需闭合参数回路的多重态相诊断，行列式零点的1/L²有限尺寸外推给出临界耦合θc=0.640(1)。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00718",
+    "fulltext_chars": 99256,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Deren Liu"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Deren Liu"
+      }
+    ],
+    "author_count": 1
   },
   {
     "id": "2612.00758",
@@ -1062,6 +1380,96 @@
     "author_count": 1
   },
   {
+    "id": "2612.01041",
+    "category": "cond-mat",
+    "title": "Radiative Exchange between Conduction and Core Electrons of 2 Heavy Element: A Paring Source for Cuprate Superconductivity",
+    "abstract": "Radiative exchange between outer electrons of a heavy element and their inner-shell counter part is investigated for the origin of pairing force in cuprate superconductivity (CS). One-photon exchange gives rise to spin-orbit coupling with an inverse sign. Two-photon process that involves two atoms at a distance induces current-current attraction when a pair of conduction electrons exchange their states with respect to their local nuclei. In CS materials, the effects can exert on the in-plane itinerant electrons (holes) from the heavy-element ions atop of the O2-squares. The self-interaction of the one-particle term explains a novel spin-momentum locking property, while the two-body attraction, mediated by relativistic core electrons, provides the paring source for Cooper pairs. Our analyses lead to a variety of CS properties, across a range of spectra, and explicit BCS-like wavefunction and gap equation for the strong correlated system. On the level of atomic physics, the calculations point to new mechanism of attraction between two close-shell atoms/icons and new channel of resonance energy transfer over long distance. Their verification may reaffirm this seemly \"exotic\" origin of superconductivity.",
+    "url": "https://arxiv.org/abs/2612.01041",
+    "type": "理论+数值",
+    "summary": "1. 为探究铜氧化物的电子配对来源，作者用量子电动力学计算重元素芯电子与传导电子的辐射交换，并构造氧空穴波包的类BCS态及能隙方程。\n2. 单光子交换给出反号自旋轨道耦合，双光子交换在两电子互换相对各自原子核的态时产生电流吸引，钡体系的双体吸引能标粗估为10⁻² eV。\n3. 这一框架将储库层重离子与面内配对联系起来，并提出以闭壳层重原子间吸引和长程共振能量转移检验所提配对机制。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01041",
+    "fulltext_chars": 182872,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Yong-Cong Chen"
+      },
+      {
+        "name": "Anthony J. Leggett"
+      },
+      {
+        "name": "Bo Song"
+      },
+      {
+        "name": "Xiaomei Zhu"
+      },
+      {
+        "name": "Ping Ao"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Yong-Cong Chen"
+      },
+      {
+        "name": "Anthony J. Leggett"
+      },
+      {
+        "name": "Bo Song"
+      },
+      {
+        "name": "Xiaomei Zhu"
+      },
+      {
+        "name": "Ping Ao"
+      }
+    ],
+    "author_count": 5
+  },
+  {
+    "id": "2612.01071",
+    "category": "cond-mat",
+    "title": "Uncorrelated Yet Dependent: Higher-Order Correlations Between Global Times in a Brownian Bridge",
+    "abstract": "Global temporal observables provide a useful characterization of the stochastic trajectories of fluctuating systems. Although different observables may exhibit identical marginal distributions and even vanish in their pairwise correlations, they can still retain nontrivial statistical dependence through higher-order correlations. Here, we investigate this phenomenon for two global times of a one-dimensional Brownian bridge: the time at which the trajectory reaches its maximum and the occupation time in the positive half-axis. Both observables are uniformly distributed over the duration of the bridge. By employing a Feynman--Kac formalism combined with a path-decomposition approach, we derive a perturbative expansion of their joint Laplace transform with respect to the variable conjugate to the occupation time and obtain analytical expressions for the associated mixed moments. We find that the covariance between the two observables vanishes exactly. Nevertheless, their higher-order correlations are nonzero, demonstrating that zero covariance does not imply statistical independence. In particular, we obtain explicit expressions for several mixed moments, which reveal a nontrivial dependence between the temporal location of the maximum and the occupation properties of the trajectory. Our results provide an analytical characterization of the subtle statistical dependence between two fundamental global observables of Brownian bridges.",
+    "url": "https://arxiv.org/abs/2612.01071",
+    "type": "理论",
+    "summary": "1. 针对原点出发并返回的一维布朗桥，作者结合费曼–卡克公式与路径分解，解析求得最大值时刻与正半轴占据时间的联合拉普拉斯变换展开及混合矩。\n2. 按总时长归一化后，两时间的协方差严格为零，最大值时刻平方与占据时间的协方差为−1/80，确立了二者的统计依赖。\n3. 时间反演对称性使中心化最大值时刻的所有奇次幂与占据时间任意可积函数的混合平均消失，揭示了线性不相关与高阶依赖共存的对称性机制。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01071",
+    "fulltext_chars": 33288,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Hanshuang Chen"
+      },
+      {
+        "name": "Yihao Wang"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Hanshuang Chen"
+      },
+      {
+        "name": "Yihao Wang"
+      }
+    ],
+    "author_count": 2
+  },
+  {
     "id": "2612.01188",
     "category": "cond-mat",
     "title": "Symmetry Theory of Floquet Unconventional Magnets",
@@ -1218,6 +1626,54 @@
     "author_count": 2
   },
   {
+    "id": "2612.01373",
+    "category": "cond-mat",
+    "title": "Moiré Replica Bands in WSe$_2$/WS$_2$ from a Multi-Orbital Tight-Binding Model of WSe$_2$ and WS$_2$ Monolayers",
+    "abstract": "Moiré superlattices of transition metal dichalcogenide (TMD) heterobilayers host replica bands that are directly observable with angle-resolved photoemission spectroscopy (ARPES), offering a window into the moiré potential that underpins the correlated physics of these systems. Interpreting these features requires both an accurate description of the constituent layers and an understanding of how the moiré potential changes band energies and spectral weights. We develop a multi-orbital tight-binding framework for WSe$_2$/WS$_2$ heterobilayers, that combines monolayer WSe$_2$ and WS$_2$ with moiré bilayer observables. Starting from an $11$-orbital tight-binding model for the constituent monolayers, we fit its parameters to ARPES data using a constrained optimization, which results in an improved monolayer WSe$_2$ and WS$_2$ tight-binding model. The orbital detail in the resulting bands is fundamental for the inter-layer coupling and the study of moiré replicas. We characterize the effect of the moiré potential on the energy bands on a simple parabolic 1D model, using a set of observables which can be extracted from ARPES measurements. We confirm the scaling in a 2D parabolic model and study the effect of the moiré potential phase and also of the twist angle between the layers. This work provides the numerical and theoretical foundation for the complementary experimental study of WSe$_2$/WS$_2$ heterobilayers by Gatti \\textit{et al.}~[1].",
+    "url": "https://arxiv.org/abs/2612.01373",
+    "type": "理论+数值",
+    "summary": "1. 为从WSe₂/WS₂摩尔复制带识别摩尔势，作者用ARPES数据约束拟合11轨道紧束缚模型，重现单层价带色散与WSe₂在M点附近的能带交叉。\n2. 一维微扰推导和二维抛物带计算表明，弱势下杂化能隙随势幅线性增长、复制带谱权重比呈平方标度，二维Γ点复制带权重随势相位以120°为周期重排。\n3. Γ点主带与谱权重最大复制带的能量间隔由此成为定量提取摩尔势幅度和相位的关键光电子能谱观测量。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01373",
+    "fulltext_chars": 72251,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Dario Rossi"
+      },
+      {
+        "name": "Gianmarco Gatti"
+      },
+      {
+        "name": "Felix Baumberger"
+      },
+      {
+        "name": "Louk Rademaker"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Dario Rossi"
+      },
+      {
+        "name": "Gianmarco Gatti"
+      },
+      {
+        "name": "Felix Baumberger"
+      },
+      {
+        "name": "Louk Rademaker"
+      }
+    ],
+    "author_count": 4
+  },
+  {
     "id": "2612.01456",
     "category": "cond-mat",
     "title": "From symmetry-preserving spin fluctuations to altermagnetism-breaking magnetic order",
@@ -1288,6 +1744,81 @@
       }
     ],
     "author_count": 3
+  },
+  {
+    "id": "2612.01477",
+    "category": "cond-mat",
+    "title": "Origin of magnetoelectricity in a multiferroic oxide with spin liquid-like correlations",
+    "abstract": "Understanding the origin and phenomenology of ferroelectric materials remains of significant interest for technological applications such as computing, nonvolatile memory, low-power electronics, and multifunctional magnetoelectric devices. Ferroelectricity in CoCr$_2$O$_4$ is associated with a ferrimagnetic spin spiral whose large incommensurate wavevector lies outside the stability region predicted by the classical theory of spinels, pointing to a missing ingredient in the conventional description. Here, we determine the magnetic Hamiltonian of CoCr$_2$O$_4$ using density-functional theory calculations with Hubbard $U$ corrections. We compute the magnetic exchange interactions using two complementary first-principles approaches: the magnetic force theorem and total-energy differences. The resulting Heisenberg Hamiltonian is used within linear spin-wave theory to calculate the magnon dispersion, which we compare with inelastic neutron scattering measurements on a single crystal. We find that Hubbard $U$ parameters obtained from linear-response theory yield exchange interactions that are substantially underestimated compared with experiment. Agreement with the measured exchange interactions is achieved by empirically reducing the $U$ parameters, which leads to a dramatic enhancement of both the direct Cr-Cr exchange and the Co-Cr superexchange. The enhanced direct exchange gives rise to a liquid-like manifold of low-energy spin fluctuations extending along the entire antiferromagnetic zone boundary at nearly constant wavevector magnitude $|Q|$, characteristic of a spiral spin liquid. The ground-state spiral order emerges at low temperatures when the rotational degeneracy of this manifold is lifted. We establish a hierarchy of magnetic energy scales underlying the magnetoelectric behavior of CoCr$_2$O$_4$.",
+    "url": "https://arxiv.org/abs/2612.01477",
+    "type": "理论+数值",
+    "summary": "1. 针对CoCr₂O₄中超出经典稳定区的多铁螺旋序，作者结合非弹性中子散射、自旋波理论与经实验校准的DFT+U计算，确定了最小磁交换模型。\n2. Cr–Cr、Co–Cr和Co–Co三种近邻反铁磁交换分别为3.6、2.8和0.8 meV，该模型定量再现磁激发谱，并在数值能量极小化中稳定实验螺旋结构。\n3. 两种强交换的竞争产生反铁磁区边界附近的类自旋液体涨落流形，较弱的Co–Co交换协同稳定螺旋基态，揭示了该多铁态的近邻交换起源。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01477",
+    "fulltext_chars": 90271,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "David W. Tam"
+      },
+      {
+        "name": "Ermanno Botti"
+      },
+      {
+        "name": "Flaviano José dos Santos"
+      },
+      {
+        "name": "Christof Niedermayer"
+      },
+      {
+        "name": "David Voneshen"
+      },
+      {
+        "name": "Alexandra A. Turrini"
+      },
+      {
+        "name": "Bertrand Roessli"
+      },
+      {
+        "name": "Ryusuke Misawa"
+      },
+      {
+        "name": "Tsuyoshi Kimura"
+      },
+      {
+        "name": "Iurii Timrov"
+      },
+      {
+        "name": "Michel Kenzelmann"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "David W. Tam"
+      },
+      {
+        "name": "Ermanno Botti"
+      },
+      {
+        "name": "Flaviano José dos Santos"
+      },
+      {
+        "name": "Tsuyoshi Kimura"
+      },
+      {
+        "name": "Iurii Timrov"
+      },
+      {
+        "name": "Michel Kenzelmann"
+      }
+    ],
+    "author_count": 11
   },
   {
     "id": "2612.01491",
@@ -1662,6 +2193,36 @@
     "author_count": 4
   },
   {
+    "id": "2612.01874",
+    "category": "cond-mat",
+    "title": "Classes of metamaterials generated by recursive cell division",
+    "abstract": "The physical properties of metamaterials depend on a balance between their fine structure and their long-range features. Periodic lattices are stiff because straight lines of struts span them. Quasicrystals are ordered without being periodic. Scale-rich metamaterials are disordered and bend under load. We ask what classes of materials exist given the interplay between structural order and the alignment of struts into straight spanning lines. We generate material designs by recursive cell division. We cut each cell at a fraction $r_0$ of its length from one of its two ends. The value of $r_0$ sets the order class, but the rule that chooses the end determines the alignment class, and the alignment class determines the elasticity. As a corollary, the golden split gives two quasicrystals with the same Bragg peaks. Measured always from the same end, it is threaded by spanning lines and stretch dominated. Measured from the end that avoids crossings, it has a single spanning line and is bending dominated. In that case, for slender frameworks, the share of the stiffness carried by stretching vanishes as $T^{-1/2}$ with the number of cuts $T$. Beyond elasticity, waves of a scalar field on the wires follow the order class alone, whereas spin waves in magnetic wire networks depend on both classes.",
+    "url": "https://arxiv.org/abs/2612.01874",
+    "type": "理论",
+    "summary": "1. 作者用递归分胞独立改变分割比例与选边规则，解答准晶有序是否决定杆件直线对齐及弹性承载方式的问题。\n2. 正交杆架的铰接刚度由贯通直线数精确给出，黄金分割产生拉伸或弯曲主导的准晶，细杆反对齐结构在固定相对密度下的铰接刚度占比随切割次数T约按T⁻¹ᐟ²衰减。\n3. 结果确立了有序性与承载方式的可分离性，使仅含三种胞形、可重复构造的准晶也能获得随机泡沫式的弯曲柔顺性。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01874",
+    "fulltext_chars": 55232,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Alexei Vazquez"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Alexei Vazquez"
+      }
+    ],
+    "author_count": 1
+  },
+  {
     "id": "2612.01899",
     "category": "cond-mat",
     "title": "Half-integer non-Abelian topological insulators",
@@ -1842,6 +2403,72 @@
     "author_count": 3
   },
   {
+    "id": "2612.02009",
+    "category": "cond-mat",
+    "title": "Positivity bounds and a certified crossover test for the spectral dimension from sampled random walks",
+    "abstract": "The spectral dimension $d_s(t)=-2\\,d\\ln P/d\\ln t$ is read from the return probability $P(t)$ of a random walk. When $P(t)$ can only be sampled by walks, as for graphs that can be queried but not stored or experiments that count returns, its error bars need a guarantee. Because the return probability of a lazy walk is a positive mixture of decaying exponentials, linear programming over all such mixtures that fit a confidence box for the return counts bounds $d_s(t)$ with no smoothing bandwidth and no parametric curve; the coverage of these bands is measured, not certified. A global test then declares a crossover only when every admissible mixture drops by more than a margin. For independent, uniformly started lazy walks on a connected undirected graph, with the number of walkers and the time grid fixed in advance, an exact Clopper-Pearson box and a certified check of off-grid measures make its false-declaration probability at most 5% at any number of walkers; for ensembles of geometries we evaluate a bootstrap box empirically, with no finite-sample guarantee. On products of cycles it declared a 2D-to-1D crossover in 1, 85 and 100 of 100 datasets at 8, 32 and 128 walkers per node, with no false declaration in 900 null datasets (the level itself is a theorem). In our crossover benchmarks, estimators with a persistent bias (a smoothing band, and the global fits common in triangulation studies) lose coverage as walkers are added; forward differences keep near-nominal coverage at these budgets and central differences undercover modestly. Limits: near the margin the procedures we tested made no detections up to 4096 walkers per node, the registered level bar there failed for lack of datasets, and the certified global test was not run. Where the operator is available, stochastic Lanczos quadrature was more efficient in our scale test.",
+    "url": "https://arxiv.org/abs/2612.02009",
+    "type": "理论+数值",
+    "summary": "1. 针对抽样回返中的谱维数推断，作者利用连通无向图上惰性游走的正谱测度，通过线性规划构造谱维数界与全局降维检验。\n2. 图大小已知、游走独立且起点均匀、样本量与时间网格预定时，连续谱认证保证检验误报率不超过5%，循环图乘积上每节点32条游走在100组数据中检出85次二维至一维转变。\n3. 该检验为有限图上扩散维数随尺度下降提供有限样本统计保证，几何降维的解释需要系统尺寸标度分析。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02009",
+    "fulltext_chars": 26601,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Adam Faust"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Adam Faust"
+      }
+    ],
+    "author_count": 1
+  },
+  {
+    "id": "2612.02024",
+    "category": "cond-mat",
+    "title": "Quantifying Electronic, Thermal, and Photonic Contributions to the Spatiotemporal Dynamics of Amorphous Silicon Thin Films",
+    "abstract": "Understanding the microscopic optoelectronic properties of amorphous semiconductors is essential to improve their applicability in photovoltaic and photoelectrochemical devices. Time-resolved optical methods can provide high-throughput, contactless probing of charge carrier relaxation and transport by detecting transient changes in a material's optical constants. However, amorphous semiconductors in the thin film limit pose several challenges that preclude a straightforward interpretation of transient data since they exhibit enhanced thermal effects due to non-radiative decay of charge carriers and electromagnetic interference effects that modulate the initial carrier distribution. Here, we use hydrogenated amorphous silicon (a-Si:H) as a model system to develop a transferable model capable of separating electronic, thermal, and photonic contributions to the ultrafast optical response of amorphous semiconductor films. In addition to carrier recombination, our model accounts for progressive carrier localization in time and thermally driven changes to electronic structure near the absorption edge, allowing us to properly extract the temporal and depth-resolved evolution of charge carriers. We use this approach to quantify the carrier dynamics in a 233 nm thin film with strong interference effects and determine that both higher-order recombination and carrier diffusion lead to homogenization of carrier density within 100 ps. This addresses long-standing uncertainties concerning the dominant order and rate of recombination in a-Si:H films.",
+    "url": "https://arxiv.org/abs/2612.02024",
+    "type": "理论+数值",
+    "summary": "1. 作者结合宽带泵浦—探测光谱与扩展三温模型，计入载流子局域化和薄膜干涉，分离了氢化非晶硅瞬态响应中的电子、热与光子贡献。\n2. 拟合得到二阶复合与三阶俄歇过程的交叉密度约为9×10¹⁷ cm⁻³，并表明高阶复合与扩散共同使233纳米膜中的载流子分布在约100皮秒内均匀化。\n3. 结果揭示局域化也会加速单波长信号的表观衰减，说明提取复合与输运参数需同时解析迁移率演化和热响应。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02024",
+    "fulltext_chars": 60264,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Anton Kyrylenko"
+      },
+      {
+        "name": "Matthew Y. Sfeir"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Anton Kyrylenko"
+      },
+      {
+        "name": "Matthew Y. Sfeir"
+      }
+    ],
+    "author_count": 2
+  },
+  {
     "id": "2612.02026",
     "category": "cond-mat",
     "title": "Polarization-mediated attraction from quasiperiodic geometry",
@@ -1882,6 +2509,54 @@
       }
     ],
     "author_count": 3
+  },
+  {
+    "id": "2612.02045",
+    "category": "cond-mat",
+    "title": "Extending Differential Dynamic Microscopy (DDM) to the continuum",
+    "abstract": "Differential dynamic microscopy (DDM) is a video analysis technique to obtain the intermediate scattering function (ISF) of a system. The ISF characterises the dynamics in the system. DDM is typically applied to video data, up to now limited to experiments carried out with optical microscopes. One of the key features of DDM as a video analysis method is that it does not require image segmentation, it is largely agnostic to what is in the image, and to how the image appears. In the case of an image composed of well defined particles, it is possible to extract dynamics from identifying and tracking the particles - DDM is not required. This would also be the `knowledge' in a computer simulation of particle movements. In both cases the positions would be known to high precision, typically with sub-pixel localisation experimentally, and to numerical accuracy in simulations. We develop here some techniques for data analysis that build on the DDM concept of analysing the signal in `difference images', applying this to the case of numerical simulations of a simple model of persistent motions and flocking, demonstrating a rapid data analysis to determine the mean square displacement. This is useful in two ways. Firstly, simulating a system and seeing what is recovered by DDM can be an essential validation of applying DDM to experimental data. Secondly, the tools presented here (developing DDM to the continuum situation) are a stepping stone to extending DDM to the study of spatio temporal coherence, and measuring flock sizes, which is presented as a companion paper.",
+    "url": "https://arxiv.org/abs/2612.02045",
+    "type": "理论+数值",
+    "summary": "1. 为提取持续运动与集群动力学信息，作者将差分动态显微术（DDM）推广至连续空间，直接从粒子坐标计算任意选定波矢下的结构函数。\n2. 模拟中恢复的无相互作用粒子均方位移符合蠕虫链解析式，重现短时弹道至长时扩散的跨越，并显示Vicsek模型中对齐作用范围增大使运动持续长度增加。\n3. 该方法提供了检验DDM信息提取能力的高效模拟平台，并为通过时空相干性分析提取集群尺寸与寿命奠定基础。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02045",
+    "fulltext_chars": 36557,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Finn Dawson"
+      },
+      {
+        "name": "Oscar de Wit"
+      },
+      {
+        "name": "Joseph Hansell"
+      },
+      {
+        "name": "Pietro Cicuta"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Finn Dawson"
+      },
+      {
+        "name": "Oscar de Wit"
+      },
+      {
+        "name": "Joseph Hansell"
+      },
+      {
+        "name": "Pietro Cicuta"
+      }
+    ],
+    "author_count": 4
   },
   {
     "id": "2612.02049",
@@ -1956,6 +2631,96 @@
     "author_count": 1
   },
   {
+    "id": "2612.02067",
+    "category": "cond-mat",
+    "title": "Paramagnon-induced triplet superconductivity in three- and two-dimensional Fermi liquids: self-energy suppression of the pairing scale",
+    "abstract": "We solve the frequency-dependent Eliashberg problem for spin-triplet pairing mediated by Stoner-enhanced paramagnons in a three-dimensional Fermi liquid, using the full Lindhard response and retaining the normal self-energy generated by the same interaction. The goal is to determine what the conventional paramagnon paradigm predicts for the transition temperature when nothing is fitted to experiment. We find that the normal-state renormalization, which enters with a larger spin weight than the triplet pairing kernel, suppresses the transition temperature by many orders of magnitude, that the suppression cannot be undone by enlarging the frequency window of the pairing equation, and that the transition temperature passes through a maximum as the magnetic instability is approached. We then work out what the same structure implies in two dimensions, with rhombohedral graphene as the application, and show that the ingredients controlling the suppression in three dimensions are present or stronger there, and that the parabolic-band paramagnon supplies no p-wave attraction in two dimensions at any frequency.",
+    "url": "https://arxiv.org/abs/2612.02067",
+    "type": "理论",
+    "summary": "1. 针对参磁振子诱导三重态配对的温标，作者采用完整Lindhard响应，在固定涨落谱的一圈Eliashberg框架内求解三维配对问题并保留同源正常自能。\n2. 正常核的三倍自旋权重使中等增强区的转变温度降低三至五个数量级，扩大配对频窗后温标饱和，且随Stoner增强先升后降。\n3. 二维抛物带在所有频率均无p波吸引，静态吸引所需的动量刚度须由能带结构、有限程相互作用或超越气泡近似的修正提供。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02067",
+    "fulltext_chars": 79605,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Sankar Das Sarma"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Sankar Das Sarma"
+      }
+    ],
+    "author_count": 1
+  },
+  {
+    "id": "2612.02085",
+    "category": "cond-mat",
+    "title": "An approach to characterise dynamics and extract space and time coherence without object tracking or identification, the example of flocking: m2DDM",
+    "abstract": "Processing a video stream by Differential Dynamic Microscopy (DDM) allows to recover the intermediate scattering function, which provides a basic characterisation of the dynamics in a sample. A previous extension of DDM, multi-DDM, probed the dynamics as a function of the sample `volume' and was shown to extract the lengthscale of dynamical coherence. It worked well on systems where the dynamical agents have a reference position, such as motile cilia oscillators. However, as shown here, one needs to move beyond multi-DDM to characterise coherence lengths in the context of moving agents. We develop a further extension of DDM, multi-multi-DDM (m$^2$DDM), demonstrating that it can extract flock size (the characteristic size of regions that have persistent direction of motion). m$^2$DDM is based on the idea that one needs to calculate the intermediate scattering function systematically across subsets of both the sample area (`tiles' of the image frames) and of the length of averaging time. The latter is a new concept for DDM, which we refer to as `episode' within the full video `movie'. Within each tile and episode, the degree of flocking is assessed by analysing the directional anisotropy of motion. m$^2$DDM demonstrates the power of this analysis pipeline on synthetic data showing flocking:Flock size is recovered in a process free of user intervention, segmentation or other image processing. We discuss the use of both autoencoders and direct features in re-extracting model parameters from m$^2$DDM output. We validate here the approach with simulated data, and propose that m$^2$DDM will be an extremely powerful data reduction approach to video, unbiased and preserving the physics of the dynamics.",
+    "url": "https://arxiv.org/abs/2612.02085",
+    "type": "理论",
+    "summary": "1. 针对移动集群的相干尺度测量，作者提出m²DDM，联合扫描空间分块与时间片段，以运动各向异性提取集群尺度，无需识别或追踪粒子。\n2. 模拟中，热图拐点尺度在小集群区间与独立聚类尺度近似线性对应，自编码器结合回归器可从热图恢复相互作用半径。\n3. 恒密度背景中圆形集群的尺度恢复表明，该方法可在没有密度反差时识别定向运动的相干区域，实现对动力学关联的定量表征。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02085",
+    "fulltext_chars": 40622,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Finn Dawson"
+      },
+      {
+        "name": "Oscar de Wit"
+      },
+      {
+        "name": "Joseph Hansell"
+      },
+      {
+        "name": "Alessandro D'Attanasio"
+      },
+      {
+        "name": "Francesca Di Cecio"
+      },
+      {
+        "name": "Pietro Cicuta"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Finn Dawson"
+      },
+      {
+        "name": "Oscar de Wit"
+      },
+      {
+        "name": "Joseph Hansell"
+      },
+      {
+        "name": "Alessandro D'Attanasio"
+      },
+      {
+        "name": "Francesca Di Cecio"
+      },
+      {
+        "name": "Pietro Cicuta"
+      }
+    ],
+    "author_count": 6
+  },
+  {
     "id": "2612.02086",
     "category": "cond-mat",
     "title": "Gravitational angular response of a spin and topological matter through quantum optics and the magnetic field",
@@ -1990,6 +2755,96 @@
       }
     ],
     "author_count": 2
+  },
+  {
+    "id": "2612.02092",
+    "category": "cond-mat",
+    "title": "Surface-Bulk Topology of Bloch Points",
+    "abstract": "Modern three-dimensional magnetic imaging has made it possible to reconstruct the complex organization of magnetic textures in finite magnetic particles. A fundamental question is how the experimentally accessible magnetization field at the particle surface constrains the field structure in its interior. Here, using the Poincaré-Hopf approach, we derive general surface-bulk relations for finite magnetic particles with arbitrary topology and boundary magnetization, including Bloch points located both in the volume and at the surface-isolated magnetization singularities carrying three-dimensional topological charge. The resulting topological balance is expressed entirely through locally identifiable surface characteristics and connects the global topological constraint with local Bloch-point morphology across different physical regimes. As a practical consequence, one can infer the net charge of hidden Bloch points and the range of their possible morphologies directly from surface data, without reconstructing the complete 3D magnetization field.",
+    "url": "https://arxiv.org/abs/2612.02092",
+    "type": "理论",
+    "summary": "1. 作者用庞加莱–霍普夫定理推导了有限磁性颗粒中表面磁化约束体内布洛赫点的指数平衡，涵盖任意颗粒拓扑、边界磁化及表面布洛赫点。\n2. 体内布洛赫点净荷等于表面布洛赫点三维指数与表面投影奇点有效指数总和的负二分之一，后者由切向指数及法向磁化方向确定。\n3. 该关系可用于推断隐藏净荷而无需重构完整三维磁化场，无散且表面磁化切向的极限进一步将表面与体内布洛赫点限定为鞍型。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02092",
+    "fulltext_chars": 39929,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Yuri Tikhonov"
+      },
+      {
+        "name": "Anna Razumnaya"
+      },
+      {
+        "name": "Oleg A. Tretiakov"
+      },
+      {
+        "name": "Dmitrii Naidenko"
+      },
+      {
+        "name": "Boris Khesin"
+      },
+      {
+        "name": "Igor Lukyanchuk"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Yuri Tikhonov"
+      },
+      {
+        "name": "Anna Razumnaya"
+      },
+      {
+        "name": "Oleg A. Tretiakov"
+      },
+      {
+        "name": "Dmitrii Naidenko"
+      },
+      {
+        "name": "Boris Khesin"
+      },
+      {
+        "name": "Igor Lukyanchuk"
+      }
+    ],
+    "author_count": 6
+  },
+  {
+    "id": "2612.02093",
+    "category": "cond-mat",
+    "title": "Exact diagonalization of the 331, 33311, and cyclic Halperin states in quantum wells of finite width",
+    "abstract": "We use exact diagonalization on the sphere to study the Halperin fractional quantum Hall states of GaAs multilayers, including the finite width of each quantum well. For double wells at half filling we obtain the range of layer separation, well width, and carrier density where the ground state is well described by the 331 state. For the trilayer sample of a recent experiment reporting a fractional quantum Hall state at filling 5/7, we find that the ground state at the experimental parameters has a large overlap with the 33311 state. We also consider a four-component state with cyclic correlations among the components, and find that it has a small overlap with the ground state of four parallel wells, and a large overlap when the first and the last components interact like neighbors.",
+    "url": "https://arxiv.org/abs/2612.02093",
+    "type": "数值",
+    "summary": "1. 作者将有限阱宽纳入球面精确对角化，研究GaAs多层体系中331、33311及四分量循环Halperin态对基态的描述。\n2. 以重叠≥0.8为判据，零宽双层331区间约为d/ℓB=0.7—2.1，增宽可将上限推至2.3；实验三层参数及2∶1∶2层密度下，33311态重叠为0.91，中性能隙为2.4 K。\n3. 结果支持实验5/7态的33311解释，并显示将四分量模型的首尾相互作用改为近邻形式，可使4/5循环态与基态高度重叠。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02093",
+    "fulltext_chars": 23174,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Sankar Das Sarma"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Sankar Das Sarma"
+      }
+    ],
+    "author_count": 1
   },
   {
     "id": "2612.02163",
@@ -2208,6 +3063,78 @@
     "author_count": 2
   },
   {
+    "id": "2612.02265",
+    "category": "cond-mat",
+    "title": "SO(3)-Covariant Formulation and Identifiability Limits in Powder-Averaged Magnetic Small-Angle Neutron Scattering",
+    "abstract": "Magnetic small-angle neutron scattering (SANS) from powders is experimentally well established, yet the theoretical foundations for rigorous inverse inference remain underdeveloped. Physically intuitive interpretations can therefore appear compelling even when their underlying assumptions are not identifiable by the data. In this Letter we formulate a unified forward description of powder-averaged magnetic SANS using the most general Hermitian jointly $\\mathrm{SO}(3)$-covariant magnetic correlation tensor, parameterized by three spectra, $\\Gamma_{\\perp}(q)$, $\\Gamma_{\\parallel}(q)$, and $\\Gamma_{\\times}(q)$. The Halpern--Johnson projection retains only $\\Gamma_{\\perp}(q)$ and $\\Gamma_{\\times}(q)$, which determine all ideal purely magnetic SANS observables, while orientational averaging can independently map different texture ensembles onto the same correlation tensor. The complete forward description thereby allows one to distinguish the stages at which information is lost and non-identifiability arises. Motivated by previous micromagnetic SANS studies, we derive the closed-form spectra for the sphere-supported affine magnetization class and construct distinct orientation distributions and magnetization textures with identical magnetic SANS observables. Consequently, even the complete set of ideal purely magnetic SANS cross sections cannot determine the full magnetic correlation tensor, establish orientational uniformity, or uniquely identify the underlying texture without additional model assumptions.",
+    "url": "https://arxiv.org/abs/2612.02265",
+    "type": "理论",
+    "summary": "1. 针对粉末磁性小角中子散射的反演可辨识性，作者建立均匀取向下的三谱SO(3)协变正向描述，并解析求得球内仿射磁化的关联谱。\n2. 横向投影消去纵向谱，仅保留横向谱与手性谱；作者分别构造不同取向分布和不同涡旋纹理产生完全相同的全部纯磁散射截面的解析实例。\n3. 这些结果确立了即使完备的理想纯磁散射数据也无法确定完整关联张量、证实取向均匀或唯一识别磁纹理，相关反演需要有独立依据的模型假设。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "pdf",
+    "fulltext_url": "https://arxiv.org/pdf/2612.02265",
+    "fulltext_chars": 29991,
+    "fulltext_pages": 7,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Michael P. Adams"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Michael P. Adams"
+      }
+    ],
+    "author_count": 1
+  },
+  {
+    "id": "2612.02278",
+    "category": "cond-mat",
+    "title": "Hydrodynamic diffusive correlations in the integrable Non-Linear Schrödinger equation",
+    "abstract": "Hydrodynamics yields quantitative predictions for propagation of correlations in many-body nonlinear systems, based on few universal ingredients such as conservation laws and symmetries. Although in integrable systems the Euler (ballistic) scale dominates correlation functions, the next-to-leading diffusive scale is also determined by hydrodynamics, precisely generalized hydrodynamics (GHD) or the complementary approach of soliton gases. In this work, we study diffusive scale correlation functions in the repulsive (defocusing) classical non-linear Schrödinger equation, validate such hydrodynamic predictions with ab initio microscopic numerical data and discuss their relevance for realistic photonic experiments.",
+    "url": "https://arxiv.org/abs/2612.02278",
+    "type": "理论+数值",
+    "summary": "1. 作者利用Lieb–Liniger模型的经典极限正则化扩散算符，导出一维散焦非线性薛定谔场两时守恒密度关联的扩散修正。\n2. 微观模拟验证了密度和动量关联的t⁻²修正，动量昂萨格系数在跨两个数量级的耦合强度范围内符合广义流体力学预测。\n3. 代表性参数下扩散主导修正时仅占总信号约2%或更小，四阶场矩空间积分的自关联为光学探测扩散提供了更直接的途径。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02278",
+    "fulltext_chars": 87264,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Maciej Łebek"
+      },
+      {
+        "name": "Miłosz Panfil"
+      },
+      {
+        "name": "Alvise Bastianello"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Maciej Łebek"
+      },
+      {
+        "name": "Miłosz Panfil"
+      },
+      {
+        "name": "Alvise Bastianello"
+      }
+    ],
+    "author_count": 3
+  },
+  {
     "id": "2612.02362",
     "category": "cond-mat",
     "title": "Fate of the Green's function zeros in Mott antiferromagnets",
@@ -2266,6 +3193,60 @@
       }
     ],
     "author_count": 6
+  },
+  {
+    "id": "2612.02398",
+    "category": "cond-mat",
+    "title": "Integrable Halperin fractional quantum Hall edges beyond free theory",
+    "abstract": "We reveal the integrability of the interacting chiral edge field theories of two families of Halperin fractional quantum Hall states, which can be mapped to an affine Gaudin field theory. This establishes the first intrinsically interacting integrable theory of chiral topological edge states that is scaling invariant but not a conformal field theory. We prove the existence of infinitely many mutually commuting local conserved charges, and construct an algebraic Bethe ansatz solution for the field theory. Using Bethe ansatz, we further derive the dynamical structure factor for the charge density response, which is related to the bulk topological order via a sum rule. In the infinitely long edge limit, the structure factor admits an analytical expression as a function of the energy-to-momentum ratio, which is nonzero only in a finite interval of velocities. Using the $\\nu=4/3$ fractional quantum Hall edge as a benchmark, we numerically verified the machine-precision agreement between the conformal-basis exact diagonalization and the Bethe ansatz. We further show that the Bethe ansatz allows high-efficiency approximate calculation of the structure factor using only a small number of Bethe eigenstates, which goes beyond the calculability of exact diagonalization. Possible probe of the structure factor via capacitive microwave spectroscopy is also briefly discussed.",
+    "url": "https://arxiv.org/abs/2612.02398",
+    "type": "理论+数值",
+    "summary": "1. 作者将两族Halperin分数量子霍尔态的相互作用手性边缘映射至仿射Gaudin场论，证明存在无穷多个相互对易的局域守恒荷，并构造代数Bethe拟设解。\n2. 无限长边缘的电荷密度动力学结构因子具有关于能量动量比的解析表达式，非零谱重限于有限速度区间，并通过求和规则关联体拓扑序。\n3. 这确立了首个具有标度不变性、非共形的内禀相互作用可积手性拓扑边缘理论。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "abstract",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "html:text_too_long",
+    "fulltext_source": "abstract",
+    "fulltext_url": "",
+    "fulltext_chars": 0,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Zihan Zhou"
+      },
+      {
+        "name": "Chen Bai"
+      },
+      {
+        "name": "Yuqi Li"
+      },
+      {
+        "name": "Biao Lian"
+      },
+      {
+        "name": "Xiao Wang"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Zihan Zhou"
+      },
+      {
+        "name": "Chen Bai"
+      },
+      {
+        "name": "Yuqi Li"
+      },
+      {
+        "name": "Biao Lian"
+      },
+      {
+        "name": "Xiao Wang"
+      }
+    ],
+    "author_count": 5
   },
   {
     "id": "2612.02399",
@@ -2416,6 +3397,66 @@
       }
     ],
     "author_count": 3
+  },
+  {
+    "id": "2612.02441",
+    "category": "cond-mat",
+    "title": "Inverse magnetocaloric effect in spin-1 Heisenberg antiferromagnetic chains for high magnetic field and ultra-low temperature refrigeration",
+    "abstract": "Correlated quantum magnets with field induced quantum phase transitions are attracting renewed interest as ultra-low temperature magnetic refrigerants. Here we present a numerical study of the inverse magnetocaloric effect in the spin-1 Heisenberg antiferromagnetic chains (HAFCs) with easy-plane single ion anisotropy D, covering a wide temperature range from 2 K down to the sub-millikelvin regime. Using two complementary criteria, the isothermal entropy change and the adiabatic cooling factor, we map the magnetocaloric performance across the anisotropy ratio D/J and find that both improve markedly with stronger easy-plane anisotropy, while dropping to their weakest at the field-free transition between the Haldane and large-D phases. We evaluate both criteria over the coupling strength compatible with the existence of the inverse effect, and with those reported for realistic spin-1 chain compounds. This identifies the exchange couplings, anisotropies and critical fields over which such a refrigerant can be realized, providing quantitative guidance for the design of new quantum-critical magnetic refrigerants with enhanced performance compared to traditional linear-B/T coolants. Specifically, ultra-low temperatures below 10 mK are achieved in finite magnetic fields, significantly extending the available parameter space for quantum experiments.",
+    "url": "https://arxiv.org/abs/2612.02441",
+    "type": "理论+数值",
+    "summary": "1. 作者数值研究易平面自旋1海森堡反铁磁链的逆磁热效应，用等温熵变和绝热降温因子绘制各向异性与交换耦合的制冷性能图谱。\n2. 两指标在霍尔丹—大D相变附近最低，在大D相随各向异性增强而提高；D/J=10时，绝热磁化至饱和临界场1.26 T将160 mK降至0.25 mK。\n3. 结果给出强易平面单离子各向异性、弱交换耦合的选材方向，为有限磁场下的亚毫开尔文量子临界制冷提供定量依据。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02441",
+    "fulltext_chars": 34743,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Anguie Gonzalez Duque"
+      },
+      {
+        "name": "Alexander M. Donald"
+      },
+      {
+        "name": "Sangyun Lee"
+      },
+      {
+        "name": "Shuyi Li"
+      },
+      {
+        "name": "Rasul Gazizulin"
+      },
+      {
+        "name": "Chunjing Jia"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Anguie Gonzalez Duque"
+      },
+      {
+        "name": "Alexander M. Donald"
+      },
+      {
+        "name": "Sangyun Lee"
+      },
+      {
+        "name": "Shuyi Li"
+      },
+      {
+        "name": "Rasul Gazizulin"
+      },
+      {
+        "name": "Chunjing Jia"
+      }
+    ],
+    "author_count": 6
   },
   {
     "id": "2612.00015",
@@ -4656,6 +5697,78 @@
     "author_count": 1
   },
   {
+    "id": "2612.00049",
+    "category": "quant-ph",
+    "title": "Photonic implementation of the coexistence between Hardy nonlocality and KCBS contextuality enabled by local compatibility",
+    "abstract": "Hardy nonlocality and Klyachko-Can-Binicioğlu-Shumovsky (KCBS) contextuality represent two distinct forms of quantum nonclassicality, and their possible coexistence in a single physical system remains an important question. Here, we investigate the relationship between Hardy nonlocality and KCBS contextuality within a unified bipartite quantum scenario. We show that the standard Hardy constraints impose a monogamy relation that prevents the simultaneous observation of Hardy nonlocality and KCBS contextuality. By incorporating locally compatible measurements into the Hardy test, we demonstrate that this restriction can be removed, allowing both phenomena to coexist in a single quantum realization. Furthermore, we propose a feasible photonic implementation based on polarization-path entangled photons and sequential compatible measurements, where the corresponding Hardy fraction and KCBS value can be simultaneously reconstructed. Our results reveal that the operational structure of local measurements plays a crucial role in enabling the coexistence of nonlocality and contextuality, providing an experimentally feasible route for exploring their coexistence in optical systems.",
+    "url": "https://arxiv.org/abs/2612.00049",
+    "type": "理论",
+    "summary": "1. 作者研究同一双体系统中Hardy非局域性与KCBS情境性的共存，证明标准检验的前两个零概率约束已强制局域KCBS值K≤3。\n2. 将局域相容测量的结果乘积纳入Hardy检验后，量子比特—三能级态的显式构造同时给出Hardy概率0.0655与KCBS值3.4089，确立两者共存。\n3. 结果揭示可用测量输出的结构对共存的关键作用，作者还提出基于偏振—路径纠缠光子和序贯相容测量的同步检验方案。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00049",
+    "fulltext_chars": 50110,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Haoran He"
+      },
+      {
+        "name": "Dongkai Zhang"
+      },
+      {
+        "name": "Lixiang Chen"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Haoran He"
+      },
+      {
+        "name": "Dongkai Zhang"
+      },
+      {
+        "name": "Lixiang Chen"
+      }
+    ],
+    "author_count": 3
+  },
+  {
+    "id": "2612.00097",
+    "category": "quant-ph",
+    "title": "Conditional detection times are local observables in quantum field theory",
+    "abstract": "A recent note by Anastopoulos and Savvidou, focusing on time of arrival or detection time observables, recalls and extends a no-go theorem restricting `local quantum coordinates'. We present an alternative set of properties for a time of arrival observable, closely related to Moretti's conditional spatial localisation observable, which evades the no-go theorems without sacrificing experimental relevance. This observable assumes that the experiment takes place successfully over some finite time interval, and asks when within that interval the particle arrives. We then show that these observables do indeed exist by constructing an infinite family of them. After studying this family in more detail, we speculate on a conditional quantum coordinate.",
+    "url": "https://arxiv.org/abs/2612.00097",
+    "type": "理论",
+    "summary": "1. 针对量子场论中到达时间的局域性，作者以有限时间窗内探测成功为条件，由局域正算符的时间积分构造了无穷族条件时间可观测量。\n2. 以满足复合律的次幺完全正映射替代嵌套时间窗间的严格一致性条件，这些测度保持局域性、时间平移协变性和次归一性，避开了既有禁戒定理。\n3. 其玻恩统计与条件探测概率之差不超过时间窗总响应的相对标准差，为响应相对涨落小的态确立了条件时间测量的操作性解释。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00097",
+    "fulltext_chars": 41683,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Robin Simmons"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Robin Simmons"
+      }
+    ],
+    "author_count": 1
+  },
+  {
     "id": "2612.00128",
     "category": "quant-ph",
     "title": "Depth-3 volume-law entanglement in many-body dynamics on graphs",
@@ -4785,6 +5898,102 @@
     "author_count": 1
   },
   {
+    "id": "2612.00186",
+    "category": "quant-ph",
+    "title": "Hydrodynamics of measurement records",
+    "abstract": "Monitored quantum many-body dynamics generate measurement records that, unlike the entanglement of single trajectories, are accessible without postselection. While the trajectory-averaged state retains no information on the outcomes, every moment of the record is given exactly by correlation functions of the averaged dynamics. We show that, beyond a coherence length set by the measurement rate, the measurements dephase the coherent dynamics into an emergent classical stochastic process, and that the record realizes the full counting statistics of this process. A conserved charge plays a special role: its slow hydrodynamic modes dominate the record, whose variance grows with the system size $L$ as $L^{z+1}$ and obeys a universal scaling form fixed by the dynamical exponent $z$. Quantum coherence renormalizes the transport coefficient but leaves z unchanged. For U(1)-symmetric random circuits, the mapping onto the classical process is exact, and the record is diffusive at every measurement rate. For interacting chains at finite measurement strength, monitoring erases the ballistic and the superdiffusive transport of the XXZ chain, which becomes diffusive for all anisotropies, but preserves the subdiffusion of the kinetically constrained Fredkin chain. Measurement feedback, in turn, creates superdiffusion with Kardar-Parisi-Zhang scaling. Our results give a unified picture of transport in monitored quantum matter and establish measurement records as a postselection-free probe of its universality classes, at a statistical cost that does not grow with the system size.",
+    "url": "https://arxiv.org/abs/2612.00186",
+    "type": "理论",
+    "summary": "1. 作者研究测量记录如何编码受监测量子多体输运，建立记录各阶矩与平均动力学关联函数的精确联系，并推导相干长度之外的经典随机描述。\n2. 固定总电荷时，长时半链记录的关联方差按$L^{z+1}T/D$增长；监测使XXZ链呈扩散、保留Fredkin链次扩散，反馈产生符合KPZ标度的超扩散。\n3. 由此可无需后选择地提取动力学指数$z$和输运系数$D$，且以固定相对精度估计方差所需的轨迹数不随系统尺寸增长。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00186",
+    "fulltext_chars": 137839,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Sreemayee Aditya"
+      },
+      {
+        "name": "Karim Chahine"
+      },
+      {
+        "name": "Michael Buchhold"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Sreemayee Aditya"
+      },
+      {
+        "name": "Karim Chahine"
+      },
+      {
+        "name": "Michael Buchhold"
+      }
+    ],
+    "author_count": 3
+  },
+  {
+    "id": "2612.00193",
+    "category": "quant-ph",
+    "title": "CXL Is All You Need for Real-Time Quantum Error Correction",
+    "abstract": "Quantum error correction turns a quantum computer into a distributed real-time system: every 1.0-3.2 $\\mu$s round, hundreds of controllers send syndromes to a set of decoders, and at a feed-forward point the outcome must reach its patch's controllers within the round. A late outcome stalls dependent gates for whole rounds and costs up to $1.5\\times$ as many qubits. Today's transports offer speed or reach: a raw serial link fits the round between two cards, while PCIe, RDMA, NVQLink, and FPGA RoCE need 2.7-8$\\times$ lower latency. Compute Express Link (CXL) 3.1 offers both: its loads and stores complete in 170-400 ns, and its switches route them peer to peer among up to 4,096 devices with no host on the path. Every piece of the loop's state has one writer at a time and a scheduled read, so posted stores suffice if reads check versions. We present QCXL, the first QEC control plane on CXL, built from four mechanisms: versioned line records, a deadline latch for incast, a branch barrier for multicast, and an epoch switch for rebinding. In simulation, QCXL is the only transport that closes the loop within a 1.1 $\\mu$s round at scale: 0.91 $\\mu$s at p99.9, 2.1-9.0$\\times$ faster than PCIe, RDMA, and NVQLink, with no added runtime where they add up to 53%; it holds this reaction time from 13 to 410 controllers and rebinds decoders within a quarter round.",
+    "url": "https://arxiv.org/abs/2612.00193",
+    "type": "理论+数值",
+    "summary": "1. 针对量子纠错中综合征与前馈决策的轮内交付，作者利用单写者状态和预定读取时刻，构建基于CXL的QCXL控制平面。\n2. 码距9表面码的ASIC级端点仿真显示，控制器与对应译码器同叶部署时，13至410个控制器下反应时间的99.9百分位保持在0.85至0.92微秒，满足1.1微秒轮周期。\n3. 轮内反馈消除了所测程序的额外等待，并避免为补偿延迟造成的额外误差积累而增大码距，将互连时限直接关联到容错计算的物理量子比特开销。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00193",
+    "fulltext_chars": 106530,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Emmanouil Giortamis"
+      },
+      {
+        "name": "Nicolò Carpentieri"
+      },
+      {
+        "name": "Anubhav Panda"
+      },
+      {
+        "name": "Harshavardhan Unnibhavi"
+      },
+      {
+        "name": "Pramod Bhatotia"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Emmanouil Giortamis"
+      },
+      {
+        "name": "Nicolò Carpentieri"
+      },
+      {
+        "name": "Anubhav Panda"
+      },
+      {
+        "name": "Harshavardhan Unnibhavi"
+      },
+      {
+        "name": "Pramod Bhatotia"
+      }
+    ],
+    "author_count": 5
+  },
+  {
     "id": "2612.00219",
     "category": "quant-ph",
     "title": "Theory of Randomized Block Encoding",
@@ -4831,6 +6040,111 @@
       }
     ],
     "author_count": 4
+  },
+  {
+    "id": "2612.00261",
+    "category": "quant-ph",
+    "title": "Full characterization of classicality in minimal no-input causal network: A noise-robust witness",
+    "abstract": "A central challenge in quantum foundations is to identify the simplest causal structures for which no classical model can reproduce the observed quantum correlations. The minimal no-input causal network features two independent sources and three parties with no freedom of choice on measurement settings. However, due to the non-convexity of the classical correlations arising from source independence, even modern techniques such as inflation and quadratic programming possess significant limitations to fully characterize the classicality. On the other hand, finding analytical proofs of non-classicality or deriving a witness is notoriously challenging. In this work, we fully characterize the classical correlations by constructing a deterministic classical causal model for the minimal no-input causal network. We further show that the classicality characterization problem can be mapped to an equivalent supply-demand feasibility problem on a complete bipartite graph, yielding necessary and sufficient conditions for classicality. Furthermore, we derive a closed-form causal witness whose classical bound is proven analytically. We derive a family of quantum distributions for which the quantum value of the witness that surpasses the classical bound. Finally, we demonstrate that the noise threshold required for realizing the quantum advantage is achievable in current experimental platforms, thereby making the protocol readily testable.",
+    "url": "https://arxiv.org/abs/2612.00261",
+    "type": "理论",
+    "summary": "1. 针对两独立源、中心节点向两端广播结果的三方二元无输入网络，作者将经典相容性等价映射为二分图供需问题，得到六变量充要条件。\n2. 作者构造不依赖对称性约束的非线性见证，解析证明经典界W≥0并给出量子违背，在所用噪声模型下源可见度与测量参数相等时临界值约为0.951。\n3. 该结果为仅凭观测统计、无需外部设置选择或干预检验最小因果网络的非经典性提供了现有实验技术可及的抗噪方案。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00261",
+    "fulltext_chars": 119414,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Saurabh Sihag"
+      },
+      {
+        "name": "Partha Patra"
+      },
+      {
+        "name": "A. K. Pan"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Saurabh Sihag"
+      },
+      {
+        "name": "Partha Patra"
+      },
+      {
+        "name": "A. K. Pan"
+      }
+    ],
+    "author_count": 3
+  },
+  {
+    "id": "2612.00268",
+    "category": "quant-ph",
+    "title": "Raising the Bar for IQP-based Experimental Quantum Advantage",
+    "abstract": "Sparse instantaneous quantum polynomial (IQP) circuits have been proposed as a simpler, square-grid-friendly approach for demonstrating quantum advantage using the well-established linear cross-entropy benchmark (XEB). In this work, we show that this benchmark for such circuits can be practically spoofed efficiently and argue that beating the spoofer using quantum computers will require fidelities beyond state-of-the-art levels. We also improve upon the best-known methods for computing amplitudes of sparse IQP circuits -- we calculate 54-qubit anti-concentrated IQP amplitudes in approximately 10 seconds over four 40GB GPUs. By combining this with marginal free samplers, we generate samples classically of large anti-concentrated circuits to estimate ideal XEB values without restricting to Clifford angles. Finally, we turn our attention to using peaked IQP circuits for verifiable advantage experiments. We show that identifying whether an IQP circuit's distribution is peaked on few outputs and determining those outputs are both efficient classically, restricting advantage experiments for this scenario also. We conclude that, for IQP circuits, a demonstration of quantum advantage using anti-concentrated or peaked circuits must outperform a greater variety of classical competitors, compared to general random circuits.",
+    "url": "https://arxiv.org/abs/2612.00268",
+    "type": "数值",
+    "summary": "1. 为检验稀疏IQP电路凭线性交叉熵基准（XEB）展示量子优势的可靠性，作者利用局域关联构造经典伪造器，并改进精确振幅算法。\n2. 测试中矩阵乘积态伪造器的XEB比硬件高一至两个数量级，四块40GB显卡在初始化后约10秒可求出54比特稀疏电路的单个精确振幅。\n3. 作者还证明逆多项式概率尖峰可被经典高效识别和定位，将相应尖峰IQP验证任务的量子优势限制在多项式范围。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "pdf",
+    "fulltext_url": "https://arxiv.org/pdf/2612.00268",
+    "fulltext_chars": 113783,
+    "fulltext_pages": 31,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Mario Ponce"
+      },
+      {
+        "name": "Afrad Basheer"
+      },
+      {
+        "name": "Martin Leib"
+      },
+      {
+        "name": "Tom Krüger"
+      },
+      {
+        "name": "Wolfgang Mauerer"
+      },
+      {
+        "name": "Olli Hirviniemi"
+      },
+      {
+        "name": "Thomas Cope"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Mario Ponce"
+      },
+      {
+        "name": "Afrad Basheer"
+      },
+      {
+        "name": "Martin Leib"
+      },
+      {
+        "name": "Wolfgang Mauerer"
+      },
+      {
+        "name": "Olli Hirviniemi"
+      },
+      {
+        "name": "Thomas Cope"
+      }
+    ],
+    "author_count": 7
   },
   {
     "id": "2612.00287",
@@ -5211,6 +6525,78 @@
     "author_count": 1
   },
   {
+    "id": "2612.00435",
+    "category": "quant-ph",
+    "title": "Tunable Optomechanical Force Sensor at the Fundamental Sensitivity Limit",
+    "abstract": "Optomechanical devices can serve as ultra-sensitive force sensors, making them ideal for applications ranging from fundamental physics to navigation and geodesy that require precise measurement of gravity, magnetic fields, or acceleration. Due to their resonant nature, the most sensitive spectral region of these devices lies within a narrow band around their resonance frequency. Using classical light as the readout, these sensors achieve the fundamental limit in sensitivity, also known as the dissipative quantum limit, at a specific frequency. Thus, quantum light cannot further enhance the sensitivity of these devices at their resonance frequency. Instead, we show that quantum squeezed states, when used as the readout, can continuously shift the frequency at which the optomechanical force sensor can reach its fundamental sensitivity limit. The range of the frequency shift can be several times the mechanical decay rate, increases with squeezing, and is slightly asymmetric around the mechanical resonance frequency.",
+    "url": "https://arxiv.org/abs/2612.00435",
+    "type": "理论",
+    "summary": "1. 作者理论推导了薄膜光机械力传感器的附加力噪声谱，确立了压缩光将耗散量子极限饱和频率移离机械共振的条件。\n2. 旋转压缩角并优化光功率可在共振两侧连续调谐该频率，总范围为Γsinh(2s)，其中Γ为机械衰减率、s为压缩参数。\n3. 调谐保持薄膜机械响应不变，且在坏腔极限下使力噪声谱等效于共振移频，为匹配窄带力信号提供了光学调谐途径。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00435",
+    "fulltext_chars": 54835,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Timothy S. Woodworth"
+      },
+      {
+        "name": "Jared R. Newton"
+      },
+      {
+        "name": "Alberto M. Marino"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Timothy S. Woodworth"
+      },
+      {
+        "name": "Jared R. Newton"
+      },
+      {
+        "name": "Alberto M. Marino"
+      }
+    ],
+    "author_count": 3
+  },
+  {
+    "id": "2612.00478",
+    "category": "quant-ph",
+    "title": "Correlation spectroscopy of cavity coupled atomic Rydberg ensembles via scattering formalism",
+    "abstract": "Cavity-coupled, driven atomic Rydberg ensembles are recognized as suitable platforms for generating tailored nonlinear optical responses. Cooperative effects arising from Rydberg-Rydberg van der Waals interactions, which induce a blockade, along with external modulation make these systems versatile platforms for the quantum-state engineering of incoming optical fields. Starting from a microscopic theory, we extend previous results by mapping the dynamics of these systems, in the dense-ensemble limit, onto an effective cavity-coupled nonlinear oscillator model. We demonstrate that a class of four-wave-mixing signals can be systematically derived using the effective model. The resulting signal expressions, presented in the integral form, directly relate the nonlinear optical response to the effective cavity-modulated Rydberg nonlinearity parameters. This theoretical framework can be used for predictive modeling in the presence of dissipation and for general incoming optical fields.",
+    "url": "https://arxiv.org/abs/2612.00478",
+    "type": "理论",
+    "summary": "1. 针对里德伯阻塞体系的非线性光谱，作者在稠密系综和弱探测条件下，将腔耦合原子的微观动力学约化为非线性玻色模型。\n2. 保留极化激元自克尔作用与成对散射后，散射形式给出光子回波、瞬态光栅及双光子吸收信号表达式，并纳入退相干和一般脉冲形状。\n3. 这些结果将模式分辨光学响应直接联系到腔调制的有效里德伯非线性参数，为利用四波混频光谱探测介质相互作用提供可计算的理论描述。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00478",
+    "fulltext_chars": 22822,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Arunangshu Debnath"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Arunangshu Debnath"
+      }
+    ],
+    "author_count": 1
+  },
+  {
     "id": "2612.00482",
     "category": "quant-ph",
     "title": "Classification strategies for spontaneous emission signals from nitrogen-vacancy centers",
@@ -5236,6 +6622,36 @@
     "featured_authors": [
       {
         "name": "Arunangshu Debnath"
+      }
+    ],
+    "author_count": 1
+  },
+  {
+    "id": "2612.00509",
+    "category": "quant-ph",
+    "title": "Absolutely maximally entangled states in composite dimensions beyond product constructions",
+    "abstract": "Absolutely maximally entangled (AME) states in a composite local dimension can exist even when one of the local factors admits no AME state, so that no product construction is available. Such states are superpositions of product branches whose interference cancels on every balanced cut. We compare two ways of achieving this. In coupled constructions a uniform mixed state of the small factor is attached to projected branches of an AME parent, which removes the interference on every cut. In mixed-phase constructions the two factors cancel it together. We state the coupling for arbitrary seed dimension and spectrum and construct low-rank ternary, four-level and six-level seeds. They give AME$(11,30)$, AME$(11,d)$ for every integer $d>10$ except possibly $12$, and AME$(13,d)$ for every integer $d\\geq421$. Writing Kitamura's mixed-phase form over odd finite fields, we obtain an AME$(13,26)$ state, below the thirteen-party range of the published coupled-branch families, whose coupling is given by Hermite interpolation. Finally, six-level examples show both continuous freedom and local isolation. Exact deformation tests give families containing uncountably many inequivalent states, while Kitamura's AME$(9,6)$ state and $210$ further nine-party states are locally isolated among all AME states, up to local unitaries.",
+    "url": "https://arxiv.org/abs/2612.00509",
+    "type": "理论",
+    "summary": "1. 针对复合局域维数中超越直积的绝对最大纠缠（AME）态，作者建立低秩均匀混态耦合方案及两因子协同消除分支干涉的混合相位判据。\n2. 新构造给出AME(13,26)，并证明十一方在d>10且d≠12、十三方在d≥421的每个整数局域维数均存在AME态。\n3. 精确形变分析揭示九方六能级AME解空间中连续自由度与刚性并存：既有含不可数个局域幺正不等价态的连续族，也有211个在局域幺正等价意义下局域孤立的态。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00509",
+    "fulltext_chars": 75642,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Palash Pandya"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Palash Pandya"
       }
     ],
     "author_count": 1
@@ -5640,6 +7056,84 @@
     "author_count": 1
   },
   {
+    "id": "2612.00839",
+    "category": "quant-ph",
+    "title": "Quantum-Enhanced RainNet: A Hybrid Quantum-Classical Framework for Pixel-Level Segmentation of Hourly Heavy-Rainfall Events",
+    "abstract": "Accurate nowcasting of heavy rainfall remains difficult because convective extremes evolve abruptly, are highly non-stationary, and occupy only a small fraction of radar pixels. Existing deep learning models frequently generate over-smoothed predictions and excessive false alarms, especially at high rainfall thresholds. We propose Quantum Enhanced RainNet (QERainNet), a hybrid quantum-classical framework for pixel-level segmentation of hourly heavy rainfall events from radar sequences. Built on an EfficientNet-B4 encoder and a RainNet-style decoder, the framework introduces parameterized quantum circuits as lightweight feature-modulation operators. A quantum squeeze-and-excitation (QuantumSE) module is inserted into the encoder to recalibrate channel responses and strengthen convective-core-sensitive features, while a quantum bridge (QuantumBridge) module is placed at the bottleneck to enhance the separability of rare heavy rainfall patterns in high-level semantic space. Experiments on reprocessed radar precipitation data from the German Weather Service show that the proposed framework outperforms recurrent and transformer-based baselines across all evaluated thresholds. At the most challenging 1-hour accumulation threshold of 20 mm, QERainNet improves the Critical Success Index from 0.0567 to 0.0922 and reduces the False Alarm Ratio from 0.9368 to 0.8863 relative to Earthformer, indicating a better detection--false-alarm trade-off. Ablation results show that the two quantum modules play complementary roles in suppressing background-induced false alarms and enhancing event-sensitive semantics. End-to-end inference on the Tianyan-176 superconducting quantum computer system provides preliminary evidence that the proposed modulation mechanism can be executed on noisy intermediate-scale quantum hardware with nearly the same verification performance as in simulation.",
+    "url": "https://arxiv.org/abs/2612.00839",
+    "type": "理论+数值",
+    "summary": "1. 针对稀有强降雨识别，作者将四比特参数化量子线路嵌入经典编码器及瓶颈，逐像素预测未来一小时累积降雨超阈事件。\n2. 德国南部夏季雷达测试中，20毫米阈值下临界成功指数较经典骨干提高12.4%至0.0922，同时提高检出率、降低空报率。\n3. 天衍176超导平台推理的临界成功指数与模拟在报告精度内一致，为浅层量子线路作为稠密气象预测中特征调制器的硬件可行性提供了初步证据。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.00839",
+    "fulltext_chars": 67585,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Zhaowei Li"
+      },
+      {
+        "name": "Yixiong Chen"
+      },
+      {
+        "name": "Yin Tao"
+      },
+      {
+        "name": "Tianqi Zong"
+      },
+      {
+        "name": "Jianjian Gao"
+      },
+      {
+        "name": "Jiaqi Chen"
+      },
+      {
+        "name": "Xinyuan Qin"
+      },
+      {
+        "name": "Qiankun Wang"
+      },
+      {
+        "name": "Junhe Wang"
+      },
+      {
+        "name": "Jiping Fu"
+      },
+      {
+        "name": "Shengbin Wang"
+      },
+      {
+        "name": "Hantao Sun"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Zhaowei Li"
+      },
+      {
+        "name": "Yixiong Chen"
+      },
+      {
+        "name": "Yin Tao"
+      },
+      {
+        "name": "Jiping Fu"
+      },
+      {
+        "name": "Shengbin Wang"
+      },
+      {
+        "name": "Hantao Sun"
+      }
+    ],
+    "author_count": 12
+  },
+  {
     "id": "2612.00850",
     "category": "quant-ph",
     "title": "A Framework for Composing Pebbling Strategies in Clean-Ancilla Reversible Synthesis",
@@ -5808,6 +7302,117 @@
     "author_count": 4
   },
   {
+    "id": "2612.01136",
+    "category": "quant-ph",
+    "title": "Learning Quantum Circuit Structure for Born Machines with a Generative Transformer",
+    "abstract": "A quantum circuit Born machine (QCBM) is a quantum circuit whose measurement outcomes follow a target probability distribution, so that each measurement yields one sample. Standard QCBMs fix the circuit structure by hand and tune only the rotation angles by gradient descent. The structure is therefore never optimised, and training is exposed to barren plateaus. Here we adapt the generative quantum eigensolver (GQE), in which a transformer writes a circuit as a sequence of (Pauli operator, rotation angle) tokens, from energy minimisation to distribution matching. The resulting model, G-QCBM, keeps this transformer but trains it differently. It stores the best circuits found so far in a replay buffer and learns to imitate them, weighting each circuit by how closely it matches the target distribution. We test G-QCBM on four continuous target distributions (Gaussian, bimodal, exponential, and log-normal) at 20 qubits, where every target has about one million ($2^{20}$) entries to match. Trained on the Kullback-Leibler (KL) divergence, it reaches a KL 14-300 times lower than the conventional variational QCBM trained on either KL or the maximum mean discrepancy (MMD), while using 2.2-3.1 times fewer CX gates. The advantage does not carry over to structured discrete targets (GHZ, Bars-and-Stripes, Dicke states), where the variational QCBM outperforms G-QCBM even when G-QCBM is given the target's symmetry as an inductive bias. These results suggest that GQE-style circuit generators are better suited to targets whose probability is spread smoothly over many basis states than to targets concentrated on a few symmetry-constrained states.",
+    "url": "https://arxiv.org/abs/2612.01136",
+    "type": "理论+数值",
+    "summary": "1. 作者以回放缓冲区加权模仿训练Transformer，联合学习量子电路玻恩机的结构与离散转角，并用精确态矢模拟检验分布匹配。\n2. 在20量子比特的四类平滑目标上，KL训练所得电路仅需64—92个CX门，散度比使用200个CX门的固定分层变分基线低14—300倍。\n3. 六个结构化离散目标中，变分基线在五个上持平或更优，提示该生成策略的适用性依赖目标分布在计算基中的结构。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01136",
+    "fulltext_chars": 105508,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Yuma Nakamura"
+      },
+      {
+        "name": "Jen-Yu Chang"
+      },
+      {
+        "name": "Mohammad Ghazi Vakili"
+      },
+      {
+        "name": "Kerem Berk Bozkurt"
+      },
+      {
+        "name": "Nan Yow Chen"
+      },
+      {
+        "name": "Austin H. Cheng"
+      },
+      {
+        "name": "Qi Gao"
+      },
+      {
+        "name": "Ikko Hamamura"
+      },
+      {
+        "name": "Carlos Jimenez Zepeda"
+      },
+      {
+        "name": "Shu Kanno"
+      },
+      {
+        "name": "Hideaki Kawaguchi"
+      },
+      {
+        "name": "Kimberlee Keithley"
+      },
+      {
+        "name": "Takao Kobayashi"
+      },
+      {
+        "name": "En-Jui Kuo"
+      },
+      {
+        "name": "Tai-Yue Li"
+      },
+      {
+        "name": "Shunya Minami"
+      },
+      {
+        "name": "Yoshihiro Ogura"
+      },
+      {
+        "name": "Manav Ramprasad"
+      },
+      {
+        "name": "Michihiko Sugawara"
+      },
+      {
+        "name": "Yohichi Suzuki"
+      },
+      {
+        "name": "Shumpei Uno"
+      },
+      {
+        "name": "Varinia Bernales"
+      },
+      {
+        "name": "Alán Aspuru-Guzik"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Yuma Nakamura"
+      },
+      {
+        "name": "Jen-Yu Chang"
+      },
+      {
+        "name": "Mohammad Ghazi Vakili"
+      },
+      {
+        "name": "Shumpei Uno"
+      },
+      {
+        "name": "Varinia Bernales"
+      },
+      {
+        "name": "Alán Aspuru-Guzik"
+      }
+    ],
+    "author_count": 23
+  },
+  {
     "id": "2612.01163",
     "category": "quant-ph",
     "title": "Universal Theoretical Framework for Quantum Many-body Metrology: Entanglement, Non-linearity, Criticality and Dynamics",
@@ -5962,6 +7567,102 @@
       }
     ],
     "author_count": 2
+  },
+  {
+    "id": "2612.01220",
+    "category": "quant-ph",
+    "title": "Gauged optimization of locally purified density operators",
+    "abstract": "Classical simulation of open quantum systems requires compressing mixed-state representations. Locally purified density operators (LPDOs) keep these representations positive by introducing auxiliary degrees of freedom, but require compression methods adapted to this structure. We introduce gauged optimization of locally purified density operators (GOLDEN), which compresses LPDOs by jointly optimizing the purification and its auxiliary gauge. We apply GOLDEN to noisy quantum circuits and dissipative cooling, where it outperforms existing LPDO compression methods and direct matrix-product-operator evolution. These gains are achieved at small auxiliary dimensions while preserving positivity throughout. This method enables us to explicitly simulate the system--bath dynamics of Gibbs state preparation in a nonintegrable chain, providing classical benchmarks for experimental implementations of quantum state preparation.",
+    "url": "https://arxiv.org/abs/2612.01220",
+    "type": "数值",
+    "summary": "1. 为压缩开放多体系统的混态表示，作者提出GOLDEN，通过联合优化局域纯化密度算符的张量与辅助规范，最小化全链纯化残差。\n2. 在含噪线路和耗散冷却基准中，该方法以辅助维度2改善模拟精度并保持正性，归一化纯化残差还给出不含系统尺寸因子的迹距离上界。\n3. 该方法实现了40格点非可积链吉布斯态制备的显式系统—热浴动力学模拟，为评估耗散量子态制备方案提供经典基准。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01220",
+    "fulltext_chars": 52257,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Yilun Yang"
+      },
+      {
+        "name": "Runze Chi"
+      },
+      {
+        "name": "Hao-En Li"
+      },
+      {
+        "name": "Lin Lin"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Yilun Yang"
+      },
+      {
+        "name": "Runze Chi"
+      },
+      {
+        "name": "Hao-En Li"
+      },
+      {
+        "name": "Lin Lin"
+      }
+    ],
+    "author_count": 4
+  },
+  {
+    "id": "2612.01251",
+    "category": "quant-ph",
+    "title": "Informational completeness for pure quantum states: minimality and stability",
+    "abstract": "The classical Pauli problem asked whether the position and momentum distributions of a quantum particle determine its wave function, i.e., whether $|\\psi|^2$ and $|\\mathcal{F}\\psi|^2$ determine every pure state $\\psi$. Although Bargmann negatively answered this question in the 1940s, here we show that the combination of position and a single additional observable suffices to determine every pure state. More precisely, we construct a unitary operator $U$ on $L^2(\\mathbb{R})$ such that the distributions $|\\psi|^2$ and $|U\\psi|^2$ uniquely determine $\\psi$ up to a global phase. This implies a longstanding open conjecture of Wright. We further show that no pair of measurements can determine the state stably, whereas five suitable measurements do, with an error bound uniform over all pure states. Both results are Lean verified and hold on every non-atomic configuration space, but fail in the presence of atoms.",
+    "url": "https://arxiv.org/abs/2612.01251",
+    "type": "理论",
+    "summary": "1. 针对纯态重构的最少测量问题，作者在L²可分的无原子构型空间上构造与位置配对的单个观测量，并给出适用于所有纯态、忽略全局相位的显式重构公式。\n2. 对应幺正变换可任意接近恒等算符，任意两组测量均无法统一稳定重构，五组适当测量具有对所有纯态一致的误差界。\n3. 结果以更强形式解决Wright猜想，确立无限维纯态层析中唯一识别与统一稳定重构所需测量数的严格差别。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01251",
+    "fulltext_chars": 72380,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Lukas Liehr"
+      },
+      {
+        "name": "Daniel Omer"
+      },
+      {
+        "name": "Ben Pineau"
+      },
+      {
+        "name": "Mitchell A. Taylor"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Lukas Liehr"
+      },
+      {
+        "name": "Daniel Omer"
+      },
+      {
+        "name": "Ben Pineau"
+      },
+      {
+        "name": "Mitchell A. Taylor"
+      }
+    ],
+    "author_count": 4
   },
   {
     "id": "2612.01263",
@@ -6150,6 +7851,42 @@
     "author_count": 1
   },
   {
+    "id": "2612.01428",
+    "category": "quant-ph",
+    "title": "Contextuality is not sufficient for magic state distillation",
+    "abstract": "Contextuality is a nonclassical behaviour exhibited by quantum systems which is hypothesised to play a vital role in realising quantum computational advantages. On odd-dimensional qudits, Wigner function negativity characterises contextuality with respect to stabiliser measurements. Veitch et al. conjectured in 2012 that every Wigner-negative state is distillable to a magic state that enables universal quantum computation. Prakash and Gupta made progress on this question by showing that, for each finite length, there exist contextual states that cannot be distilled to a pure nonstabiliser state by any distillation routine using stabiliser codes up to that length. We disprove the conjecture of Veitch et al. by exhibiting Wigner-negative states, on any number of qudits of any odd dimension, from which no pure nonstabiliser state can be distilled, even with arbitrarily many copies and postselection. The proof adapts the recent method of Kitzinger et al. used to establish the existence of multiqubit bound magic states.",
+    "url": "https://arxiv.org/abs/2612.01428",
+    "type": "理论",
+    "summary": "1. 作者利用双副本检验，在任意奇数维、任意数量的量子多能级系统中构造了Wigner负性束缚魔态，解决了上下文性对魔态蒸馏是否充分的问题。\n2. 在稳定子协议下，任意多副本和后选择均不能将这些态蒸馏至任何纯非稳定子态，其中三能级反例对Strange态的最优平方保真度恰为3/5。\n3. 结果否定了Wigner负性保证可蒸馏性的猜想，确立了上下文性与通过魔态蒸馏实现通用量子计算所需资源之间的严格分离。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01428",
+    "fulltext_chars": 42474,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Nadish de Silva"
+      },
+      {
+        "name": "Michael Zurel"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Nadish de Silva"
+      },
+      {
+        "name": "Michael Zurel"
+      }
+    ],
+    "author_count": 2
+  },
+  {
     "id": "2612.01471",
     "category": "quant-ph",
     "title": "Hybrid Remez-Chebyshev FFNN-VMC framework for adiabatic gauge potentials",
@@ -6213,6 +7950,84 @@
     "author_count": 7
   },
   {
+    "id": "2612.01486",
+    "category": "quant-ph",
+    "title": "Engineering genuine multipartite entanglement in Rydberg atom arrays using a mobile atom",
+    "abstract": "The creation of various entangled states relies on quantum state engineering, which is essential for advancing quantum technologies. In this study, we show that genuine multipartite entangled states can be created in Rydberg atom arrays using a mobile atom, focusing on triangular and pyramidal geometries. This technique provides a complementary approach to traditional methods that rely on time-dependent detunings and Rabi frequencies. Our approach capitalizes on the avoided level crossings in the energy spectrum, appearing as a function of the position of the mobile atom. We show that moving a single qubit in a triangular setup can create biseparable and tripartite entangled states from an initially unentangled state. Extending to the pyramidal configuration, we show that the mobile atom, upon excitation to the Rydberg state, effectively alters the detuning of the base atoms, a feature that can be utilized for state engineering. In particular, we discuss the preparation of doubly-excited cyclic states among qubits located at the base. These results could also have implications for other physical platforms that utilize long-range interactions, such as magnetic atoms and polar molecules.",
+    "url": "https://arxiv.org/abs/2612.01486",
+    "type": "理论+数值",
+    "summary": "1. 作者结合解析模型与数值演化，展示了移动单个里德伯原子并调控拉比耦合，通过空间能级避交叉处的朗道–齐纳跃迁从乘积态生成真正多体纠缠。\n2. 三角构型获得与W、GHZ态局域幺正等价的三体态，八原子环形底座经二阶跃迁形成最近邻双激发循环态，解析跃迁概率与数值结果吻合。\n3. 当移动原子始终处于里德伯态时，其位移等效调节底座失谐，提供了以空间运动选择集体共振、操控内部纠缠的量子态工程手段。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01486",
+    "fulltext_chars": 142059,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Keshav Venkataraman"
+      },
+      {
+        "name": "Siddharth Seetharaman"
+      },
+      {
+        "name": "Rejish Nath"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Keshav Venkataraman"
+      },
+      {
+        "name": "Siddharth Seetharaman"
+      },
+      {
+        "name": "Rejish Nath"
+      }
+    ],
+    "author_count": 3
+  },
+  {
+    "id": "2612.01489",
+    "category": "quant-ph",
+    "title": "Self-Testing $n-1$ Bell Pairs with a $2\\times n$ Magic Rectangle",
+    "abstract": "In a magic rectangle, the prescribed products of the signs in the rows and columns multiply to $-1$. Two players fill a row and a column chosen independently and uniformly, subject to these prescriptions, and win if they agree at the intersection. For two rows and $n$ columns, we prove Adamson and Wallden's conjecture that the almost-quantum value is $p_n=(1+\\sqrt{1-1/n})/2$. The finite-dimensional quantum and commuting-operator values also equal $p_n$. For $n\\ge2$, attaining $p_n$ in finite dimensions self-tests $n-1$ Bell pairs and both players' measurements on the supports of their local states, up to local isometries and ancillary systems. Among quantum random access codes of arbitrary finite dimension that hide the full parity of $n\\ge2$ independent uniform input bits, the maximum probability of recovering a uniformly chosen bit is also $p_n$. Up to an isometry, every optimal encoding consists of the states of Suzuki's two bases, one for each input parity, tensored with a common ancillary state.",
+    "url": "https://arxiv.org/abs/2612.01489",
+    "type": "理论",
+    "summary": "1. 作者以平方和证书证明，$2\\times n$魔矩形博弈的有限维量子、对易算符与几乎量子最优胜率同为$p_n=(1+\\sqrt{1-1/n})/2$。\n2. 对$n\\ge2$，有限维策略仅凭达到该胜率即可自检$n-1$对贝尔态及局域态支撑上的双方测量，精确到局域等距与辅助系统。\n3. 同一分析确定了均匀输入与选位、隐藏完整输入奇偶性的量子随机访问码在任意有限维中的最优成功率$p_n$，且所有最优编码均等距等价于Suzuki两组基态与共同辅助态的张量积。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01489",
+    "fulltext_chars": 100709,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Isaac Barouch Essayag"
+      },
+      {
+        "name": "Aryeh Lev Zabokritskiy"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Isaac Barouch Essayag"
+      },
+      {
+        "name": "Aryeh Lev Zabokritskiy"
+      }
+    ],
+    "author_count": 2
+  },
+  {
     "id": "2612.01498",
     "category": "quant-ph",
     "title": "Anomalous Classical Limit of the Quantum Lyapunov Exponent",
@@ -6247,6 +8062,54 @@
       }
     ],
     "author_count": 2
+  },
+  {
+    "id": "2612.01515",
+    "category": "quant-ph",
+    "title": "qibocal-mcp: connecting LLM agents to an open-source calibration framework for superconducting qubits",
+    "abstract": "Calibrating superconducting qubits depends on expert judgment, for example to read noisy plots, spot anomalies, and choose scan windows. We present qibocal-mcp, an open-source Model Context Protocol server that exposes the Qibocal calibration framework to large language model (LLM) agents through a structured, auditable interface. Its session model keeps trial runs separate from platform updates and saves accepted states as versions on a git branch for review. We report three case studies on a five-qubit chip. A supervised full-chip recalibration ended with errors per Clifford close to $10^{-3}$ on all qubits and a CZ gate on all four pairs, the agent traced an apparent defect to the leaking drive local oscillator of a neighboring qubit, and it tracked the flux arcs of all five qubits. The corrections of the operator were concentrated at the start of a task and decreased once a procedure was established and repeated.",
+    "url": "https://arxiv.org/abs/2612.01515",
+    "type": "实验",
+    "summary": "1. 针对超导比特校准中依赖专家的实验决策，作者构建qibocal-mcp接口，将语言模型接入Qibocal，分离试运行与参数更新并记录版本。\n2. 在专家监督的五比特实验中，各比特每Clifford误差均接近10⁻³，四个耦合对实现CZ门，并通过移动本振确认邻比特本振泄漏导致读出异常、追踪全部磁通弧。\n3. 这些案例显示，专家指导形成并记录为可复用流程后，智能体能跨比特重复执行校准，专家干预可由逐步指导转向流程修订与结果验收。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01515",
+    "fulltext_chars": 65143,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Lorenzo Ballerio"
+      },
+      {
+        "name": "Alessandro Candido"
+      },
+      {
+        "name": "Stefano Carrazza"
+      },
+      {
+        "name": "Roy Stegeman"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Lorenzo Ballerio"
+      },
+      {
+        "name": "Alessandro Candido"
+      },
+      {
+        "name": "Stefano Carrazza"
+      },
+      {
+        "name": "Roy Stegeman"
+      }
+    ],
+    "author_count": 4
   },
   {
     "id": "2612.01517",
@@ -6528,6 +8391,48 @@
     "author_count": 2
   },
   {
+    "id": "2612.01694",
+    "category": "quant-ph",
+    "title": "Fast and Accurate Correlated Decoding of Quantum Error-Correcting Codes",
+    "abstract": "Correlated errors are common in fault-tolerant quantum computation and can be decisive in selecting a logical correction. Here, we introduce Bayesian sector decoupling (BSD), a simple, decoder-agnostic preprocessing layer that efficiently exploits correlations between stabilizer sectors. Our method converts soft information inferred solely from one stabilizer sector into Bayesian prior updates for a primary decoder that processes the other sector's syndrome, preserving its decoding graph. BSD computes and passes the scalar priors in linear time, confining preliminary inference to the opposite-sector graph to avoid inter-sector short cycles. We demonstrate that adding this pre-stage substantially reduces logical error rates across a broad range of code families and decoding algorithms under circuit-level depolarizing noise. Using surface, color, and bivariate bicycle codes as explicit benchmarks, we show order-of-magnitude reductions in logical error rates relative to standalone MWPM, Chromobius, and Relay-BP, respectively, at experimentally relevant physical error rates. We further characterize decoding accuracy and runtime as functions of code distance and physical error rate. The same framework extends to heralded Pauli erasures and is compatible with parallel hardware acceleration and windowed streaming. BSD readily integrates with existing and future decoders, providing a common, lightweight route to fast and accurate correlated decoding.",
+    "url": "https://arxiv.org/abs/2612.01694",
+    "type": "数值",
+    "summary": "1. 针对量子纠错的跨扇区关联错误，作者提出贝叶斯扇区解耦，仅用另一扇区的置信传播软信息更新主译码先验，保持原译码图不变。\n2. 电路级退极化噪声模拟显示，在表面码、颜色码和双变量自行车码的代表性基准中，该方法相对原译码器将逻辑错误率降低约一个数量级。\n3. 固定迭代数下，预处理的线性复杂度和有界时间前瞻为并行硬件加速与窗口流式译码提供了基础。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01694",
+    "fulltext_chars": 59720,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Yiming Zhang"
+      },
+      {
+        "name": "Riling Li"
+      },
+      {
+        "name": "Ke Liu"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Yiming Zhang"
+      },
+      {
+        "name": "Riling Li"
+      },
+      {
+        "name": "Ke Liu"
+      }
+    ],
+    "author_count": 3
+  },
+  {
     "id": "2612.01736",
     "category": "quant-ph",
     "title": "On Benchmarking Quantum Algorithms Without Quantum Computers",
@@ -6640,6 +8545,168 @@
       }
     ],
     "author_count": 2
+  },
+  {
+    "id": "2612.01779",
+    "category": "quant-ph",
+    "title": "Classical Regularization in Variational Quantum Eigensolvers: from Noiseless Landscapes to Realistic Noise",
+    "abstract": "The variational quantum eigensolver (VQE) couples a parameterized quantum circuit to a classical optimizer, and its practical performance is limited as much by the fragility of that classical optimization (barren plateaus, ill-conditioned landscapes, sensitivity to initialization) as by the hardware itself. We investigate a purely classical remedy: augmenting the VQE objective with a quadratic penalty {\\frac{1}{2}\\lambda}{||\\theta^2||}, annealed to zero along a cosine schedule and followed by an unregularized refinement, leaving the quantum circuit and measurement process untouched. Under exact statevector simulation, sweeps over thousands of random initializations on H2, LiH, and a random-field Ising model show that the success rate (the fraction of runs reaching a target accuracy) depends non-monotonically on {\\lambda}, rising over a broad stabilization window before the penalty over-constrains the search. We then ask whether the benefit survives realistic noise, evaluating the same protocol across a ladder of noise models from finite sampling to a calibrated snapshot of a superconducting device. For every system except a critical spin chain the benefit persists under every incoherent noise model we test and on the device snapshot, and fades under a systematic over-rotation only at strengths beyond those reported for current hardware, and the window of helpful {\\lambda} is broad enough that its value need not be finely tuned.",
+    "url": "https://arxiv.org/abs/2612.01779",
+    "type": "理论+数值",
+    "summary": "1. 针对变分量子本征求解的优化不稳定性，作者在分子和自旋模型中数值考察了二次参数惩罚退火至零并接续无正则精修的方案。\n2. 成功率随惩罚强度呈宽峰，固定迭代预算的器件标定噪声模拟中，四比特LiH经无噪声复评的化学精度成功率由0.4%升至94%。\n3. 该纯经典方案无需增加量子比特或门即可提高含噪搜索可靠性，临界伊辛链仅在所测最低退极化噪声水平下受益。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01779",
+    "fulltext_chars": 74261,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Yury Chernyak"
+      },
+      {
+        "name": "Ijaz Ahamed Mohammad"
+      },
+      {
+        "name": "Martin Plesch"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Yury Chernyak"
+      },
+      {
+        "name": "Ijaz Ahamed Mohammad"
+      },
+      {
+        "name": "Martin Plesch"
+      }
+    ],
+    "author_count": 3
+  },
+  {
+    "id": "2612.01825",
+    "category": "quant-ph",
+    "title": "Transmitted-Local-Oscillator-Assisted Quantum Receiver for Binary Coherent States under Phase Diffusion",
+    "abstract": "Phase diffusion significantly degrades the discrimination performance of displacement-based quantum receivers by compromising the phase coherence between the received signal and the local oscillator. In this work, we investigate binary phase-shift keying (BPSK) coherent-state discrimination assisted by a transmitted local oscillator (TLO) under common Gaussian phase diffusion and a fixed total transmitted photon-number constraint. We propose a two-stage quantum-enhanced receiver that combines adaptive displacement and photon-number-resolving detection for preliminary symbol discrimination with TLO-assisted conditional nulling and photon-number-resolving detection for final decision-making, without explicit carrier-phase estimation. Under perfect interference, we derive the average error probability and analytically establish the optimal energy-matching condition between the retained signal and TLO. Numerical results show that the proposed receiver can outperform both conventional adaptive displacement receivers and homodyne detection under identical phase-diffusion conditions, particularly in the strong-phase-diffusion regime. Once the optimal first-stage energy reaches a plateau, the optimized error probability decreases exponentially with the total transmitted mean photon number. We further show that photon-number-resolving detection combined with threshold optimization mitigates performance degradation induced by imperfect interference while ensuring that the final error probability does not exceed the preliminary error probability. These results demonstrate the potential of combining adaptive non-Gaussian measurements with a co-propagating optical phase reference for robust coherent-state discrimination.",
+    "url": "https://arxiv.org/abs/2612.01825",
+    "type": "理论+数值",
+    "summary": "1. 针对共同高斯相位扩散下的二元相干态判别，作者在固定总发送光子数下提出结合自适应位移、光子数分辨探测与传输本振条件消零的两级接收器。\n2. 理想干涉下，作者证明给定初级能量时保留信号与本振等能量最优，数值显示在相位标准差0.3、总平均光子数15时误差率较零差基准降低近20分贝。\n3. 共传播参考使条件纠错无需显式相位估计，非理想干涉下优化光子计数阈值仍保证最终误差不超过初判，体现了相对相位信息与非高斯测量结合的抗噪作用。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01825",
+    "fulltext_chars": 59091,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Enhao Bai"
+      },
+      {
+        "name": "Fengkai Sun"
+      },
+      {
+        "name": "Hao Yang"
+      },
+      {
+        "name": "Zhuoxuan Ma"
+      },
+      {
+        "name": "Tianyi Wu"
+      },
+      {
+        "name": "Rui Chang"
+      },
+      {
+        "name": "Yang Ran"
+      },
+      {
+        "name": "Zichao Zhou"
+      },
+      {
+        "name": "Huankai Zhang"
+      },
+      {
+        "name": "Jian Peng"
+      },
+      {
+        "name": "Chen Dong"
+      },
+      {
+        "name": "Zhenrong Zhang"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Enhao Bai"
+      },
+      {
+        "name": "Fengkai Sun"
+      },
+      {
+        "name": "Hao Yang"
+      },
+      {
+        "name": "Jian Peng"
+      },
+      {
+        "name": "Chen Dong"
+      },
+      {
+        "name": "Zhenrong Zhang"
+      }
+    ],
+    "author_count": 12
+  },
+  {
+    "id": "2612.01835",
+    "category": "quant-ph",
+    "title": "First Quantization Encoding Algorithms for Molecular Systems with Operator-Level Fermionic Constraints",
+    "abstract": "The encoding of electronic structure problems on quantum computers can generally be classified into two representations: first and second quantization. In second quantization, a system of $N$ electrons distributed among $M$ spin-orbitals is naturally mapped onto $M$ qubits, for instance through the Jordan-Wigner transformation, where each qubit encodes the zero or one electron occupation of a spin-orbital. In contrast, first quantization, together with a binary numeral system (also known as log-encoding) for the natural integers labeling the $M$ spin-orbital indices, requires only $N\\lceil\\log_2(M)\\rceil$ qubits, offering an asymptotically more efficient representation in the regime $N \\ll M$. Although several fault-tolerant quantum algorithms have demonstrated favorable scaling within the first-quantized framework, enforcing the antisymmetry of the fermionic wavefunction remains a major challenge. Unlike in second quantization, where fermionic antisymmetry is naturally incorporated into the representation, first quantization requires additional antisymmetrization circuits with ancilla qubits to enforce fermionic statistics. This overhead can hinder its practical implementation on noisy intermediate-scale quantum (NISQ) devices. In this work, we address the first-quantized electronic structure problem by enforcing fermionic antisymmetry through operator-level penalty terms, thereby eliminating the need for explicit antisymmetrization circuits. As a proof of concept, we demonstrate the successful preparation of antisymmetric ground states for the H$_2$, H$_3$, and H$_4$ molecular chains using the variational quantum eigensolver with a hardware-efficient ansatz that does not explicitly preserve antisymmetry.",
+    "url": "https://arxiv.org/abs/2612.01835",
+    "type": "理论+数值",
+    "summary": "1. 作者在第一量子化分子哈密顿量中引入置换对称性与冗余编码标签惩罚，证明惩罚足够强时基态属于物理费米子空间。\n2. 无噪声模拟证实物理能谱保持不变，迭代变分求解使9量子比特H₃和12量子比特H₄分别在35和311步达到化学精度。\n3. 结果表明，不显式保持反对称性的硬件高效拟设可从哈特里积态逼近费米基态，无需专用反对称化电路及其辅助量子比特。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.01835",
+    "fulltext_chars": 107530,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Hamzat Adebayo Akande"
+      },
+      {
+        "name": "Benjamin Lasorne"
+      },
+      {
+        "name": "Bruno Senjean"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Hamzat Adebayo Akande"
+      },
+      {
+        "name": "Benjamin Lasorne"
+      },
+      {
+        "name": "Bruno Senjean"
+      }
+    ],
+    "author_count": 3
   },
   {
     "id": "2612.01842",
@@ -6790,6 +8857,60 @@
       }
     ],
     "author_count": 1
+  },
+  {
+    "id": "2612.02030",
+    "category": "quant-ph",
+    "title": "A Variational Lattice Boltzmann Approach to Quantum Computational Fluid Dynamics: Platform, Error Budget, and Verification",
+    "abstract": "High-fidelity Computational Fluid Dynamics (CFD) on classical computers is limited by memory and data movement. Quantum computers offer a different trade: a flow field on N grid points can be held in log_2 N qubits. Whether this compact representation can yield a faster solver is an open question. This paper reports the status of one approach, Variational Quantum Computational Fluid Dynamics (VQCFD), which casts the Lattice Boltzmann Method (LBM) as a hybrid quantum-classical computation. We describe QubitFlux, a platform that hosts VQCFD solvers and runs an OpenFOAM-compatible case on classical, simulated-quantum, and quantum-hardware backends. The solver studied here holds each distribution function as M cosine modes and needs no optimizer. We also introduce a nine-level error budget that lets the errors of a quantum CFD solution be switched on one at a time, and apply it to plane Couette flow on a 4x4 lattice on simulated-quantum backends. For this case, the reformulation reproduces classical LBM to machine precision, and with an exact state preparation the representation error is at round-off. In contrast, the sampling error from a finite number of repetitions (shots) per circuit accumulates along the trajectory: at 10^5 shots per circuit, the velocity error after 100 steps is about 10%. Simulated device noise adds a bias that takes the solution past a pre-specified acceptance threshold within five steps. For this case the solver also has a cheap classical counterpart, so the case is a testbed, not a route to advantage. Quantum advantage is realizable only if both errors are under control, the mode count grows slowly enough with N, the quantities of interest stay few as N grows, and the representation has no classical counterpart of similar cost. We claim none here. The results establish a verified baseline, a platform, and a method for measuring progress toward advantage.",
+    "url": "https://arxiv.org/abs/2612.02030",
+    "type": "数值",
+    "summary": "1. 针对混合量子流体求解的误差来源与传播，作者构建无需优化器的余弦谱格子玻尔兹曼算法及九级误差框架，并在4×4平面库埃特流中验证。\n2. 完整基与精确制态的无采样模拟复现经典解至舍入精度，每电路10⁵次采样时100步速度误差中位数为10%，器件噪声模拟使系数误差在第5步超过10%。\n3. 结果建立了以累计误差和守恒性衡量混合求解器进展的基准，该算例具有成本不随网格规模增长的经典对应算法。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02030",
+    "fulltext_chars": 132981,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Madhava Syamlal"
+      },
+      {
+        "name": "Carter Copen"
+      },
+      {
+        "name": "Prakash Saini"
+      },
+      {
+        "name": "Sankaran Sundaresan"
+      },
+      {
+        "name": "Benjamin P. Hall"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Madhava Syamlal"
+      },
+      {
+        "name": "Carter Copen"
+      },
+      {
+        "name": "Prakash Saini"
+      },
+      {
+        "name": "Sankaran Sundaresan"
+      },
+      {
+        "name": "Benjamin P. Hall"
+      }
+    ],
+    "author_count": 5
   },
   {
     "id": "2612.02079",
@@ -7164,6 +9285,36 @@
     "author_count": 4
   },
   {
+    "id": "2612.02252",
+    "category": "quant-ph",
+    "title": "Two-Photon Communication and Mediated Parity Agreement with Remote Optical Couplers",
+    "abstract": "A reader sends one photon into each input of a remotely controlled two-port coupler and measures both returning modes. Selecting complete reflection or balanced mixing encodes one classical bit in the split or bunched occupation of the outgoing pair. We derive the counting channel, quantify the effects of distinguishability, switching errors and losses, and compare its information rate with a fixed-energy coherent probe. For two remote users, Alice instead randomizes the input between a split pair and a coherent bunched pair and keeps its binary label private. Each remote coupler adds its user's bit to the optical label modulo two. Subtracting the preparation label from the measured label yields the users' parity. In an aligned ideal cascade, the users agree on a uniform bit, and the intermediate two-mode field is maximally mixed on the logical subspace even given the public parity. We specify the separate endpoint and intermediate views for which privacy holds and derive the parity error caused by differential phase drift.",
+    "url": "https://arxiv.org/abs/2612.02252",
+    "type": "理论",
+    "summary": "1. 作者利用双光子干涉推导远程无源耦合器的含噪计数信道，并以私有随机制备标签校正串联输出，提取两用户比特的奇偶值。\n2. 理想条件下，切换全反射与平衡混合可单次读取1比特，超过平均入射光子数同为2的指定相干态系综的0.763比特Holevo信息。\n3. 当制备标签和用户比特独立均匀、耦合器理想对准且诚实执行时，两用户共享均匀比特，读出端完整视图及附带公开奇偶值的中间场视图分别与该比特独立。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02252",
+    "fulltext_chars": 56072,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Luis Adrián Lizama-Pérez"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Luis Adrián Lizama-Pérez"
+      }
+    ],
+    "author_count": 1
+  },
+  {
     "id": "2612.02253",
     "category": "quant-ph",
     "title": "Continuous-time Riemann Quantum Walk",
@@ -7198,6 +9349,123 @@
       }
     ],
     "author_count": 2
+  },
+  {
+    "id": "2612.02257",
+    "category": "quant-ph",
+    "title": "Real-time decoding of quantum kirigami for fast computation with a high-rate code",
+    "abstract": "We perform an end-to-end demonstration of universal fault-tolerant quantum computation (FTQC) utilizing a high-rate quantum low-density parity check (qLDPC) code. A low-latency link connects Quantinuum Helios, a 98-qubit trapped-ion quantum processor, to an NVIDIA GPU that runs belief propagation with ordered-statistics decoding (BP+OSD) in real time. Data qubits are encoded in Bring's code, a [[30,8,3]] hyperbolic surface code belonging to a family of constant-encoding-rate qLDPC codes. We reduce time overheads of FTQC through a combination of fast automorphism and fold-transversal gates, and spacetime-correlated decoding that amortizes the cost of repeated syndrome extraction over a logical circuit. Non-Clifford operations are implemented using resource states prepared in a [[7,1,3]] color code using a Hadamard-measurement circuit, followed by gate-teleportation via code-surgery using a universal adapter construction. We refer to this combination of code folding and cutting (surgery) as \"quantum kirigami\", and develop and benchmark a Pauli-steering method for compiling multi-qubit Clifford and non-Clifford operations into the native code operations.",
+    "url": "https://arxiv.org/abs/2612.02257",
+    "type": "实验",
+    "summary": "1. 作者在离子阱[[30,8,3]] Bring码上结合折叠门、码手术与实时关联译码，演示高码率码块内八逻辑量子比特的通用容错门集。\n2. 泡利转向编译借助单一传态端口实现八体π/8旋转及定址Toffoli门，GPU译码的中位处理时间为1.17毫秒。\n3. 这些结果将块内逻辑寻址与实时前馈整合于高码率架构，并通过跨门时空关联纠错减少门间综合征提取的重复开销。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02257",
+    "fulltext_chars": 108997,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Natalie C. Brown"
+      },
+      {
+        "name": "Elijah Durso-Sabina"
+      },
+      {
+        "name": "David T. Stephen"
+      },
+      {
+        "name": "Esha Swaroop"
+      },
+      {
+        "name": "Simon Burton"
+      },
+      {
+        "name": "Cameron Foltz"
+      },
+      {
+        "name": "Kartik Singhal"
+      },
+      {
+        "name": "Jim Walker"
+      },
+      {
+        "name": "Neal Erickson"
+      },
+      {
+        "name": "Jake Arkinstall"
+      },
+      {
+        "name": "Bruce Evans"
+      },
+      {
+        "name": "Kyle Hoffman"
+      },
+      {
+        "name": "Joan Dreiling"
+      },
+      {
+        "name": "Michael Mills"
+      },
+      {
+        "name": "Annie Park"
+      },
+      {
+        "name": "Adam Reed"
+      },
+      {
+        "name": "Richard Morrison"
+      },
+      {
+        "name": "Isobel Hooper"
+      },
+      {
+        "name": "Chester Wringe"
+      },
+      {
+        "name": "Will Angenent"
+      },
+      {
+        "name": "Justin G. Lietz"
+      },
+      {
+        "name": "Muyuan Li"
+      },
+      {
+        "name": "Ben Howe"
+      },
+      {
+        "name": "Alex Chernoguzov"
+      },
+      {
+        "name": "Andrew C. Potter"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Natalie C. Brown"
+      },
+      {
+        "name": "Elijah Durso-Sabina"
+      },
+      {
+        "name": "David T. Stephen"
+      },
+      {
+        "name": "Ben Howe"
+      },
+      {
+        "name": "Alex Chernoguzov"
+      },
+      {
+        "name": "Andrew C. Potter"
+      }
+    ],
+    "author_count": 25
   },
   {
     "id": "2612.02264",
@@ -7278,6 +9546,54 @@
     "author_count": 1
   },
   {
+    "id": "2612.02353",
+    "category": "quant-ph",
+    "title": "Autonomous formalisation of finite-dimensional quantum mechanics grounded in axiomatic foundations",
+    "abstract": "Formalisation in a proof assistant gives mathematics machine-checked rigour, and artificial intelligence (AI) now performs this autoformalisation at scale. Physics has seen far less of this progress, although it arguably has more to gain. A formal physics library would trace every result back to its foundations, expose the assumptions and approximations that informal derivations leave implicit, catch errors reliably, and give AI-generated physics a verifier that checks not only its mathematics but its consistency with physical principles. Autoformalising a physics library requires more than certifying the mathematical correctness of individual results, as in the recent autoformalisation of new proofs of mathematical conjectures. It must also ensure that the mathematics captures the physical meaning of the source text, distinguish between a physical concept and its mathematical representation, and support practical use cases. We present an agentic AI system that, given only the source text, a mathematical foundation and the postulates of quantum mechanics, autonomously plans, writes, reviews and repairs a Lean 4 library of finite-dimensional quantum mechanics, coordinating its agents through live knowledge graphs. As a proof of concept, we applied the system to the textbook of Nielsen & Chuang. Without human intervention in the content of any item, it formalised 505 of the 509 items within its scope and corrected 24 errors in the book. The same library then served as the foundation for formalising research results beyond the book, including three research papers and 28 landmark theorems. To our knowledge, this is the first fully autonomous, textbook-scale autoformalisation of a field of physics, and the first physics library with a formally enforced postulate layer separating physics from mathematics. The system could be applied to any field of physics with a core of formal postulates.",
+    "url": "https://arxiv.org/abs/2612.02353",
+    "type": "理论",
+    "summary": "1. 作者构建了由AI自主扩展的Lean 4有限维量子力学库，以六条固定公设区分物理概念与数学表示，并通过依赖检查使物理推导可核验、可溯源。\n2. 系统形式化了教材范围内509项中的505项，其中433项经事后AI审计判为完整，并纠正了24处教材错误。\n3. 该库还支撑了三篇论文中结果及28项代表性定理的形式化，展示了从公设逐步积累并复用研究级量子理论的能力。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02353",
+    "fulltext_chars": 62927,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Weichen Winston Yin"
+      },
+      {
+        "name": "Jacob M. Taylor"
+      },
+      {
+        "name": "Dirk R. Englund"
+      },
+      {
+        "name": "Frank H. L. Koppens"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Weichen Winston Yin"
+      },
+      {
+        "name": "Jacob M. Taylor"
+      },
+      {
+        "name": "Dirk R. Englund"
+      },
+      {
+        "name": "Frank H. L. Koppens"
+      }
+    ],
+    "author_count": 4
+  },
+  {
     "id": "2612.02372",
     "category": "quant-ph",
     "title": "The composition of any two PPT channels is key breaking",
@@ -7315,6 +9631,48 @@
       },
       {
         "name": "Karol Horodecki"
+      }
+    ],
+    "author_count": 3
+  },
+  {
+    "id": "2612.02387",
+    "category": "quant-ph",
+    "title": "Ideal or classical? An IQP-based test for quantum processors",
+    "abstract": "Quantum processors now approach 100-200 qubits, are expected to become fault-tolerant in this regime, and are mostly accessed as cloud services. This raises a practical question for the near future: how can a classical client check that a remote device behaves like an ideal quantum processor rather than a classical adversary forging its output? Cryptographic tests need circuits beyond early fault-tolerant devices, cross-entropy benchmarking needs exponential classical computation, and circuits with planted secrets expose their structure publicly. We propose a test based on instantaneous quantum polynomial-time (IQP) circuits that plants no secret: all circuit angles are drawn independently from one normal distribution, and the verifier privately draws, independently of the circuit, test subsets of size at most $\\lceil\\log_2 n\\rceil$, where $n$ is the number of qubits. The ideal parity correlators on these subsets are computed exactly in polynomial time, and binomial tests accept an ideal device with probability at least $1-\\delta$, at a verification cost of $\\Theta(\\max(n^{a+1} \\log n,\\,n^3))$ for $N=n^a$ samples. We prove that on subsets of size $w$ these correlators have mean $\\Theta\\big((we^{w\\beta^2})^{-1/2}\\big)$ and variance $\\Theta\\big((ne^{w\\beta^2})^{-1}\\big)$, where $\\beta$ sets the spread of the angles, so all tested signals are inverse-polynomial. We benchmark the test against nine classical adversaries up to $n=128$. Simple adversaries fail already at $N=n^2$, and the order of the strongest, maximum-entropy adversary needed to pass grows with $a$, leading to an estimated cost of order $n^{2a}$. A heuristic analysis suggests a quadratic gap between the costs of verification and of the best adversary found.",
+    "url": "https://arxiv.org/abs/2612.02387",
+    "type": "数值",
+    "summary": "1. 为区分远程n比特处理器的理想输出与经典仿冒，作者提出无植入秘密的随机IQP检验，私选大小至多为对数级的比特子集核对奇偶关联。\n2. 关联可在多项式时间内精确计算，理想设备误拒率不超过δ；至多128比特的九类仿冒器数值测试显示，简单策略在n²个样本下即被排除。\n3. 受测最强的最大熵策略通过检验所需阶数随样本量上升，启发式估算提示验证成本与该策略成本之间可能存在二次差距。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "fulltext",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "ok",
+    "fulltext_source": "html",
+    "fulltext_url": "https://arxiv.org/html/2612.02387",
+    "fulltext_chars": 43866,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Petr Ptáček"
+      },
+      {
+        "name": "Nur Keleşoğlu"
+      },
+      {
+        "name": "Ryszard Kukulski"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Petr Ptáček"
+      },
+      {
+        "name": "Nur Keleşoğlu"
+      },
+      {
+        "name": "Ryszard Kukulski"
       }
     ],
     "author_count": 3
@@ -7489,6 +9847,42 @@
       },
       {
         "name": "Eric Chitambar"
+      }
+    ],
+    "author_count": 2
+  },
+  {
+    "id": "2612.02413",
+    "category": "quant-ph",
+    "title": "Shallow quantum circuits are deeper than you think",
+    "abstract": "In a surprising result, Nehoran, Slote and Yuen[NSY26] proved that every unitary can be implemented in constant depth with fanout, using a number of auxiliary qubits exponential in the number of qubits the unitary acts on. We introduce a different method for flattening circuits with fanout, whose cost scales with the depth of the circuit. It builds on measurement-based quantum computation, where gate teleportation flattens any Clifford circuit: after every gate the state is teleported back to the start, up to a Pauli correction that can be moved to the end. This breaks down for the $T$ gate, whose correction becomes an $S$ gate. We build a gadget, inspired by correction protocols in non-local quantum computation, that applies this correction coherently. Our main result: every bounded-arity Clifford+$T$ circuit on $n$ qubits of depth $D$ has an exact, constant-depth implementation with fanout and width $\\mathrm{poly}(n)\\,2^{O(D^2)}$. We refine this to circuits of $T$-depth $d$ whose Clifford layers have spread at most $l$, a measure of how much a Clifford layer mixes Paulis. Consequently, Clifford+$T$ circuits of depth $O(\\sqrt{\\log n})$ are in $\\mathsf{QNC}^0_f$, and hence in $\\mathsf{QAC}^0_f$. Using the compiler of Vasconcelos[Vas26], which builds general rotations from $T$ gates, the same holds for arbitrary bounded-arity circuits of almost the same depth, up to a small error. All of $\\mathsf{QNC}$ can be simulated in constant depth with fanout and quasipolynomially many auxiliary qubits. Furthermore, we show that every Clifford+$T$ circuit of constant $T$-depth collapses to a fixed depth $h_*$ with fanout. Finally, every polynomial-width circuit family in $\\mathsf{QAC}^0_f$ can be approximated, nonuniformly and to inverse-polynomial error, by circuits of depth $h_*$ over Clifford+$T$ gates and fanout, and the magic hierarchy collapses to a fixed level.",
+    "url": "https://arxiv.org/abs/2612.02413",
+    "type": "理论",
+    "summary": "1. 针对电路展平中T门引入的S纠正，作者构造相干纠错模块，结合门传态建立了带扇出的深度压缩方法。\n2. 作者证明，任意作用于n个量子比特、深度为D且门作用比特数有界的Clifford+T电路，均可精确压缩至常深度，宽度为\\(\\mathrm{poly}(n)2^{O(D^2)}\\)。\n3. 由此，深度为\\(O(\\sqrt{\\log n})\\)的此类电路属于\\(\\mathsf{QNC}^0_f\\)，整个\\(\\mathsf{QNC}\\)可用准多项式辅助量子比特实现带扇出的常深度模拟。",
+    "summary_source": "openai",
+    "summary_model": "gpt-6.1-sol",
+    "summary_basis": "abstract",
+    "summary_reasoning_effort": "high",
+    "fulltext_status": "html:text_too_long",
+    "fulltext_source": "abstract",
+    "fulltext_url": "",
+    "fulltext_chars": 0,
+    "fulltext_pages": 0,
+    "openai_status": "ok",
+    "authors": [
+      {
+        "name": "Marten Folkertsma"
+      },
+      {
+        "name": "Florian Speelman"
+      }
+    ],
+    "featured_authors": [
+      {
+        "name": "Marten Folkertsma"
+      },
+      {
+        "name": "Florian Speelman"
       }
     ],
     "author_count": 2

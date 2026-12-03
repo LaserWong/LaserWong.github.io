@@ -83,6 +83,7 @@ THEORY_ONLY_CATEGORIES = {"hep-th", "math-ph"}
 EXPERIMENTAL_TOPIC_KEYWORDS = {
     "superconducting qubit", "superconducting qubits", "superconducting circuit",
     "superconducting circuits", "superconducting quantum circuit", "superconducting quantum circuits",
+    "superconducting processor", "superconducting quantum device", "superconducting quantum computer",
     "fluxonium", "transmon", "ion trap", "ion traps", "trapped ion", "trapped ions",
     "cold atom", "cold atoms", "ultracold atom", "ultracold atoms", "neutral atom",
     "neutral atoms", "rydberg atom", "rydberg atoms", "optical lattice",
@@ -127,6 +128,31 @@ EXCLUDE_KEYWORDS = {
     "laser writing", "transparent ceramics", "nanoscale imaging", "resolving transient",
     "direct laser writing", "micro-scale liquid-metal", "source for", "study of w-l3 edge"
 }
+THEORY_NUMERICAL_EVIDENCE = {
+    "theoretical", "theoretically", "analytical", "analytically", "numerical",
+    "numerically", "simulation", "simulations", "simulated", "simulate",
+    "molecular dynamics", "monte carlo", "finite element", "finite size scaling",
+    "density functional", "ab initio", "first principles", "tight binding",
+    "exact diagonalization", "exact solution", "bethe ansatz", "integrable",
+    "integrability", "proof", "prove", "proved", "theorem", "theorems",
+    "derive", "derived", "derivation", "field theory", "hamiltonian",
+    "renormalization", "renormalisation", "lyapunov", "algorithm", "algorithms",
+    "variational", "quantum circuit", "quantum circuits", "tensor network",
+    "calculation", "calculations", "computational", "corollary", "wavefunction",
+    "stochastic process", "random circuits", "iqp circuits", "entangled states",
+    "unitary operator", "level crossings", "lean verified",
+}
+EXPERIMENT_REPORT_PATTERNS = (
+    r"\bwe\s+(?:(?:also|further|directly|then|systematically)\s+){0,2}(?:experimentally|measured|fabricate|fabricated|synthesize|synthesized|synthesise|synthesised|grew)\b",
+    r"\bwe\s+(?:report|present|demonstrate)\b[^.!?]{0,65}\b(?:fabrication|experimental demonstration|experimental observation)\b",
+    r"\b(?:using|by|through)\b[^.!?]{0,55}\b(?:scanning tunneling microscopy|transmission electron microscopy|x ray diffraction|raman spectroscopy|angle resolved photoemission)\b",
+    r"\b(?:spectroscopy|microscopy|diffraction|(?:transport|magnetization|thermodynamic|thermal) measurements)\s+(?:reveal|reveals|show|shows|confirm|confirms)\b",
+    r"\b(?:samples?|films?|crystals?|devices?)\s+(?:were|was)\s+(?:grown|fabricated|synthesized|synthesised|deposited)\b",
+    r"\b(?:combined|both) experimental and (?:computational|theoretical)\b",
+    r"\bsimultaneously measured\b|\bunder laboratory conditions\b|\bfield deployed\b",
+    r"\bwe\s+(?:employ|employed|use|used)\b[^.!?]{0,70}\bmeasurement (?:method|technique)\b",
+    r"\bwe\s+report\b[^.!?]{0,50}\bcase studies on\b[^.!?]{0,40}\bchip\b",
+)
 
 
 def load_config() -> dict[str, Any]:
@@ -652,16 +678,55 @@ def contains_any(text: str, keywords: set[str]) -> bool:
     return any(keyword in text for keyword in keywords)
 
 
+def evidence_text(text: str) -> str:
+    return re.sub(r"[-\u2010-\u2014]", " ", normalize(text))
+
+
+def has_theory_numerical_evidence(paper: dict[str, str]) -> bool:
+    text = evidence_text(f"{paper['title']} {paper['abstract']}")
+    return any(re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", text)
+               for word in THEORY_NUMERICAL_EVIDENCE) or bool(re.search(
+        r"\bwe\s+(?:show|establish|derive|prove)\b[^.!?]{0,100}\b(?:constraints?|relations?|bounds?|mappings?|invariants?)\b",
+        text,
+    )) or bool(re.search(
+        r"\b(?:develop|derive|construct|solve|formulate)\s+(?:a\s+|an\s+|the\s+)?(?:\w+\s+){0,3}(?:model|theory|equations?|hamiltonian)\b"
+        r"|\breanalysis of (?:publicly available|published|existing)\b"
+        r"|\bwe show that quantum\b",
+        text,
+    ))
+
+
+def reports_experiment(paper: dict[str, str]) -> bool:
+    title = evidence_text(paper["title"])
+    if re.search(r"\bexperimental (?:validation|demonstration|observation|realization|study)\b", title):
+        return True
+    for sentence in re.split(r"[.!?]\s+", evidence_text(paper["abstract"])):
+        if re.search(EXPERIMENT_REPORT_PATTERNS[0], sentence):
+            return True
+        # References to possible probes or prior measurements are not new experiments.
+        if re.search(r"\b(?:possible|proposed|could|future|previous|published|earlier|existing)\b", sentence):
+            continue
+        if any(re.search(pattern, sentence) for pattern in EXPERIMENT_REPORT_PATTERNS):
+            return True
+    return False
+
+
 def is_target_experimental_paper(paper: dict[str, str]) -> bool:
-    title_text = normalize(paper["title"])
-    abstract_text = normalize(paper["abstract"])
+    title_text = evidence_text(paper["title"])
+    abstract_text = evidence_text(paper["abstract"])
     combined_text = f"{title_text} {abstract_text}"
-    has_topic = contains_any(combined_text, EXPERIMENTAL_TOPIC_KEYWORDS)
+    has_topic = contains_any(combined_text, {evidence_text(word) for word in EXPERIMENTAL_TOPIC_KEYWORDS})
     if not has_topic:
         return False
     has_title_hint = contains_any(title_text, EXPERIMENTAL_TITLE_HINTS)
-    has_action_hint = contains_any(abstract_text, EXPERIMENTAL_ACTION_KEYWORDS)
-    return has_title_hint or has_action_hint
+    has_action_hint = contains_any(abstract_text, {evidence_text(word) for word in EXPERIMENTAL_ACTION_KEYWORDS})
+    has_hardware_result = bool(re.search(
+        r"\b(?:using|on|with)\s+(?:ibm\s+)?(?:superconducting (?:quantum )?(?:devices|processors|computers)|quantum hardware)\b",
+        abstract_text,
+    ))
+    return has_title_hint or has_action_hint or has_hardware_result or reports_experiment(paper) or bool(
+        re.search(r"\bwe\s+(?:perform|implement|demonstrate|realize)\b[^.!?]{0,90}\b(?:demonstration|processor|qubits|gates)\b", abstract_text)
+    )
 
 
 def infer_type(category: str, text: str, is_experimental: bool = False) -> str:
@@ -679,18 +744,31 @@ def infer_type(category: str, text: str, is_experimental: bool = False) -> str:
     return "理论"
 
 
-def should_include(paper: dict[str, str]) -> bool:
+def selection_decision(paper: dict[str, str]) -> tuple[bool, str]:
     if paper["category"] in THEORY_ONLY_CATEGORIES:
-        return True
+        return True, "theory_category"
+    title = normalize(paper["title"])
+    abstract = normalize(paper["abstract"])
+    if re.search(r"\b(?:review|survey|perspective|roadmap|obituary|memorial)\b", title) or re.search(
+        r"\b(?:this|the present) (?:review|survey|perspective)\b|\bwe (?:review|survey)\b", abstract
+    ):
+        return False, "review_or_nonresearch"
     if is_target_experimental_paper(paper):
-        return True
-
+        return True, "target_quantum_experiment"
+    if reports_experiment(paper):
+        return False, "nontarget_experimental_report"
+    if has_theory_numerical_evidence(paper):
+        return True, "theory_or_numerical_evidence"
     text = normalize(f"{paper['title']} {paper['abstract']}")
     if contains_any(text, EXCLUDE_KEYWORDS):
-        return False
+        return False, "experimental_terms_without_theory_evidence"
     if contains_any(text, INCLUDE_KEYWORDS):
-        return True
-    return False
+        return True, "relevant_physics"
+    return False, "no_relevant_evidence"
+
+
+def should_include(paper: dict[str, str]) -> bool:
+    return selection_decision(paper)[0]
 
 
 def parse_authors(html_text: str) -> list[dict[str, Any]]:
@@ -1364,16 +1442,54 @@ def write_archive(output_root: Path) -> None:
 """
         (output_root / "latest.html").write_text(latest_html, encoding="utf-8-sig")
 
-def generate(date_str: str | None = None) -> Path:
+def select_missing_papers(
+    candidates: list[dict[str, Any]], existing: list[dict[str, Any]], categories: list[str],
+) -> list[dict[str, Any]]:
+    seen = {paper["id"] for paper in existing}
+    selected = []
+    for paper in candidates:
+        if paper["category"] not in categories:
+            raise ValueError(f"Unexpected candidate category: {paper['category']}")
+        if paper["id"] not in seen and should_include(paper):
+            seen.add(paper["id"])
+            selected.append(paper)
+    return selected
+
+
+def generate(
+    date_str: str | None = None, *, append_only: bool = False, candidates_file: Path | None = None,
+) -> Path:
     config = load_config()
     categories = config.get("categories", [])
     if not categories:
         raise ValueError("No categories configured.")
+    if append_only and (not date_str or candidates_file is None):
+        raise ValueError("Append-only requires an explicit --date and a dated --candidates-file snapshot.")
+    if candidates_file is not None and not append_only:
+        raise ValueError("--candidates-file is only supported with --append-only.")
 
     date_value = dt.date.fromisoformat(date_str) if date_str else dt.date.today()
     output_root = ROOT / config.get("output_root", "arxiv_daily")
-    output_root.mkdir(parents=True, exist_ok=True)
     day_dir = output_root / date_value.isoformat()
+    existing: list[dict[str, Any]] = []
+    previous_usage: dict[str, Any] = {}
+    if append_only:
+        # Never use today's live feed to silently backfill a different archive date.
+        snapshot = json.loads(Path(candidates_file).read_text(encoding="utf-8-sig"))
+        if not isinstance(snapshot, dict) or snapshot.get("date") != date_str:
+            raise ValueError("Candidate snapshot date must match the archive date.")
+        if set(snapshot.get("categories", [])) != set(categories):
+            raise ValueError("Candidate snapshot must cover all configured categories.")
+        existing = json.loads((day_dir / "papers.json").read_text(encoding="utf-8-sig"))
+        previous_usage = json.loads((day_dir / "usage.json").read_text(encoding="utf-8-sig"))
+        if len({p["id"] for p in existing}) != len(existing):
+            raise ValueError("Existing archive contains duplicate IDs; refusing an ambiguous merge.")
+        filtered = select_missing_papers(snapshot["papers"], existing, categories)
+        log(f"[backfill] Preserving {len(existing)} existing papers; adding {len(filtered)} missing papers")
+        if not filtered:
+            log("[done] No missing papers; no API calls or file changes")
+            return day_dir / "index.html"
+    output_root.mkdir(parents=True, exist_ok=True)
     day_dir.mkdir(parents=True, exist_ok=True)
     translation_enabled = bool(config.get("enable_summary_translation", True))
     deepseek_summary_enabled = bool(config.get("enable_deepseek_summary", True))
@@ -1394,17 +1510,17 @@ def generate(date_str: str | None = None) -> Path:
         )
 
     log(f"[1/6] Preparing digest for {date_value.isoformat()}")
-    fetched: list[dict[str, str]] = []
-    for index, category in enumerate(categories, start=1):
-        url = f"https://arxiv.org/list/{category}/new"
-        log(f"[2/6] Fetching category {index}/{len(categories)}: {category}")
-        html_text = fetch_text(url)
-        category_papers = parse_new_submissions(category, html_text)
-        fetched.extend(category_papers)
-        log(f"      collected {len(category_papers)} submissions from {category}")
-
-    log(f"[3/6] Filtering {len(fetched)} submissions")
-    filtered = [paper for paper in fetched if should_include(paper)]
+    if not append_only:
+        fetched: list[dict[str, str]] = []
+        for index, category in enumerate(categories, start=1):
+            url = f"https://arxiv.org/list/{category}/new"
+            log(f"[2/6] Fetching category {index}/{len(categories)}: {category}")
+            html_text = fetch_text(url)
+            category_papers = parse_new_submissions(category, html_text)
+            fetched.extend(category_papers)
+            log(f"      collected {len(category_papers)} submissions from {category}")
+        log(f"[3/6] Filtering {len(fetched)} submissions")
+        filtered = select_missing_papers(fetched, [], categories)
     log(f"      kept {len(filtered)} papers after filtering")
 
     summary_mode = "deepseek" if deepseek_summary_enabled and deepseek_api_key else "translation"
@@ -1432,6 +1548,12 @@ def generate(date_str: str | None = None) -> Path:
         openai_reasoning_effort=str(config.get("openai_reasoning_effort", "high")),
         fulltext_loader=fulltext_loader,
     )
+    added_ids = [paper["id"] for paper in papers]
+    if append_only:
+        expected_ids = {paper["id"] for paper in filtered}
+        if set(added_ids) != expected_ids or len(added_ids) != len(expected_ids):
+            raise ValueError("Enriched paper IDs do not match the missing-paper selection.")
+        papers = existing + papers
     papers.sort(key=lambda item: (categories.index(item["category"]), item["id"]))
     if openai_summary_enabled:
         log(
@@ -1452,11 +1574,19 @@ def generate(date_str: str | None = None) -> Path:
 
     log(f"[5/6] Writing files into {day_dir}")
     log(f"[reading] Fulltext={deepseek_usage['fulltext_papers']} abstract_only={deepseek_usage['abstract_only_papers']}")
-    (day_dir / "usage.json").write_text(json.dumps({
+    usage_record = {
         "openai_model": openai_model,
         "openai_reasoning_effort": config.get("openai_reasoning_effort", "high"),
         "usage": deepseek_usage,
-    }, indent=2), encoding="utf-8")
+    }
+    if append_only:
+        increment = {**usage_record, "added_ids": added_ids}
+        usage_record = dict(previous_usage)
+        usage_record["usage"] = dict(previous_usage.get("usage", {}))
+        for key, value in deepseek_usage.items():
+            usage_record["usage"][key] = usage_record["usage"].get(key, 0) + value
+        usage_record["incremental_runs"] = [*previous_usage.get("incremental_runs", []), increment]
+    (day_dir / "usage.json").write_text(json.dumps(usage_record, indent=2), encoding="utf-8")
     (day_dir / "papers.json").write_text(json.dumps(papers, ensure_ascii=False, indent=2), encoding="utf-8-sig")
     (day_dir / "index.html").write_text(build_daily_html(date_value.isoformat(), papers), encoding="utf-8-sig")
 
@@ -1470,13 +1600,15 @@ def generate(date_str: str | None = None) -> Path:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate a daily arXiv HTML digest.")
     parser.add_argument("--date", help="Target date in YYYY-MM-DD. Defaults to today.")
+    parser.add_argument("--append-only", action="store_true", help="Enrich and append only missing IDs to an existing day.")
+    parser.add_argument("--candidates-file", type=Path, help="Dated JSON snapshot with date, categories, and papers fields.")
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
     try:
-        output_path = generate(date_str=args.date)
+        output_path = generate(date_str=args.date, append_only=args.append_only, candidates_file=args.candidates_file)
     except Exception as exc:
         print(f"Generation failed: {exc}", file=sys.stderr)
         return 1

@@ -57,6 +57,12 @@ API usage is billed to the corresponding API account.
 ### Tests
 Run `python -m unittest discover -s tests -v` for offline routing, error handling, credential loading, and summary-format tests. These tests do not use API credits.
 
+### Selection and incremental backfill
+- The original digest checks research contributions before applying generic experimental-word exclusions. Explicit theory/numerics, proposed probes, and comparisons with published experiments can retain words such as `measurement`, `platform`, or `spectroscopy`. Reviews and reports of non-target experiments remain excluded; target quantum hardware experiments remain eligible. Selection is heuristic and exposes a reason through `selection_decision`.
+- To repair an existing day without regenerating existing summaries, use `python tools/generate_arxiv_daily.py --date YYYY-MM-DD --append-only --candidates-file snapshot.json`, then `python tools/generate_arxiv_portal.py --home-only`.
+- The snapshot must contain `date`, all configured `categories`, and a `papers` list in the parser's format, captured from that day's new-submission lists. A date mismatch, missing archive, or category mismatch aborts before API calls. Backfills never fetch the live `/new` list for an older date.
+- Only newly selected arXiv IDs are enriched. Existing article objects are retained even if selection rules change. Duplicate candidate IDs are skipped, usage counters are accumulated with an `incremental_runs` audit, and rerunning the same snapshot makes no API calls or file changes. Kim Group is not run or modified.
+
 ## Bootstrap behavior
 - Requires Python 3.10+
 - Creates a local `.venv`
