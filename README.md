@@ -76,8 +76,14 @@ Run `python -m unittest discover -s tests -v` for offline routing, error handlin
 4. If GitHub Actions are enabled, the workflow will regenerate both archives daily and commit new output.
 
 ## Schedule
-- The workflow checks twice in UTC and only runs when the local time in `America/New_York` is 08:00.
-- This keeps the update pinned to 8:00 AM New York time across EST and EDT.
+- GitHub checks at minute 23 of New York hours 00-09, plus 11:43, 14:43, and 17:43 New York time. The schedules explicitly set `timezone: America/New_York`, including daylight-saving transitions. The extra daytime checks provide recovery opportunities after delayed or missed schedule events. Scheduled execution still skips New York weekends.
+- `tools/sync_arxiv_daily.py` uses `America/New_York` for the target date and scans the last seven calendar days represented in arXiv's recent announcements. Existing complete archives are preserved independently for each track. Missing announcement dates are recovered even when today's pages already exist; dates without an arXiv announcement get no fabricated empty page.
+- Candidate IDs already archived on an earlier date in the same track are skipped and recorded in the source audit. This avoids paying for or reposting a paper that moves between dated listings after a revision or metadata change.
+- Before any summary API calls, each category's `/new` announcement date and entry count are checked. A different date triggers recovery from the dated `/recent` sections, with complete pagination and batched arXiv API abstracts. Cross-lists stay excluded as in the existing new-submission selection. A later v2 does not discard a paper listed in the original announcement batch. Incomplete or unavailable source data aborts that archive instead of being relabeled as today's content.
+- Each new archive records its announcement date, candidate IDs, and source URLs in `source.json`. The GPT/DeepSeek routing, editorial prompts, and Kim Group selection/display rules are unchanged.
+- Successfully completed archives are committed even if another missing archive fails. Subsequent runs retry the incomplete track without paying again for completed days. GitHub schedule delivery itself can still be delayed; recovery covers the recent-list window rather than guaranteeing an exact delivery time.
+- Queued jobs check out the latest `main` when execution starts, so an older scheduled event sees archives committed by earlier jobs. Output commits rebase onto current `main` before a normal push; conflicts fail visibly without forcing an overwrite.
+- Manual Actions runs accept an optional `date` (`YYYY-MM-DD`) within the recent window and the existing `archive` choice. They also preserve completed content. For an intentional full regeneration, use the generator directly; for omitted-paper additions use the append-only mode described above.
 
 ## Notes
 - `arXiv Daily Archive` keeps the original Chinese interface with GPT-first, DeepSeek-fallback summaries.

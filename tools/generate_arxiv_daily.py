@@ -19,6 +19,7 @@ from typing import Any
 
 from bs4 import BeautifulSoup
 from arxiv_fulltext import DEFAULT_MAX_CHARS, FullTextLoader
+from arxiv_listing import ListingSource, new_york_today, validate_snapshot, write_source
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "arxiv_daily_config.json"
@@ -1417,7 +1418,7 @@ def write_archive(output_root: Path) -> None:
     entries: list[dict[str, Any]] = []
     for date_dir in sorted((item for item in output_root.iterdir() if item.is_dir()), reverse=True):
         papers_path = date_dir / "papers.json"
-        if not papers_path.exists():
+        if not papers_path.exists() or not (date_dir / "index.html").exists():
             continue
         papers = json.loads(papers_path.read_text(encoding="utf-8-sig"))
         categories = sorted({paper["category"] for paper in papers})
@@ -1458,6 +1459,7 @@ def select_missing_papers(
 
 def generate(
     date_str: str | None = None, *, append_only: bool = False, candidates_file: Path | None = None,
+    source_snapshot: dict[str, Any] | None = None,
 ) -> Path:
     config = load_config()
     categories = config.get("categories", [])
@@ -1467,8 +1469,10 @@ def generate(
         raise ValueError("Append-only requires an explicit --date and a dated --candidates-file snapshot.")
     if candidates_file is not None and not append_only:
         raise ValueError("--candidates-file is only supported with --append-only.")
+    if append_only and source_snapshot is not None:
+        raise ValueError("Use the dated candidates file for append-only mode.")
 
-    date_value = dt.date.fromisoformat(date_str) if date_str else dt.date.today()
+    date_value = dt.date.fromisoformat(date_str) if date_str else new_york_today()
     output_root = ROOT / config.get("output_root", "arxiv_daily")
     day_dir = output_root / date_value.isoformat()
     existing: list[dict[str, Any]] = []
@@ -1511,14 +1515,10 @@ def generate(
 
     log(f"[1/6] Preparing digest for {date_value.isoformat()}")
     if not append_only:
-        fetched: list[dict[str, str]] = []
-        for index, category in enumerate(categories, start=1):
-            url = f"https://arxiv.org/list/{category}/new"
-            log(f"[2/6] Fetching category {index}/{len(categories)}: {category}")
-            html_text = fetch_text(url)
-            category_papers = parse_new_submissions(category, html_text)
-            fetched.extend(category_papers)
-            log(f"      collected {len(category_papers)} submissions from {category}")
+        if source_snapshot is None:
+            source_snapshot = ListingSource(fetch_text, log).snapshot(date_value.isoformat(), categories, parse_new_submissions)
+        validate_snapshot(source_snapshot, date_value.isoformat(), categories)
+        fetched = source_snapshot["papers"]
         log(f"[3/6] Filtering {len(fetched)} submissions")
         filtered = select_missing_papers(fetched, [], categories)
     log(f"      kept {len(filtered)} papers after filtering")
@@ -1589,6 +1589,8 @@ def generate(
     (day_dir / "usage.json").write_text(json.dumps(usage_record, indent=2), encoding="utf-8")
     (day_dir / "papers.json").write_text(json.dumps(papers, ensure_ascii=False, indent=2), encoding="utf-8-sig")
     (day_dir / "index.html").write_text(build_daily_html(date_value.isoformat(), papers), encoding="utf-8-sig")
+    if source_snapshot is not None:
+        write_source(day_dir, source_snapshot)
 
     log("[6/6] Updating archive pages")
     write_archive(output_root)

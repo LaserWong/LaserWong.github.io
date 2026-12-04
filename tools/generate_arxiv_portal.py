@@ -5,6 +5,7 @@ import importlib.util
 import json
 from pathlib import Path
 from typing import Any
+from arxiv_listing import new_york_today
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
@@ -42,7 +43,7 @@ def read_archive_meta(slug: str) -> dict[str, Any]:
     if archive_root.exists():
         for date_dir in sorted((item for item in archive_root.iterdir() if item.is_dir()), reverse=True):
             papers_path = date_dir / "papers.json"
-            if not papers_path.exists():
+            if not papers_path.exists() or not (date_dir / "index.html").exists():
                 continue
             papers = json.loads(papers_path.read_text(encoding="utf-8-sig"))
             categories = sorted({paper["category"] for paper in papers})
@@ -122,6 +123,7 @@ def write_home_page() -> Path:
 
 
 def run_generators(date_str: str | None = None, archive: str = "both") -> None:
+    date_str = date_str or new_york_today().isoformat()
     original = load_module("generate_arxiv_daily", TOOLS / "generate_arxiv_daily.py")
     log("[portal 1/3] Running original arXiv daily generator")
     original.generate(date_str=date_str)

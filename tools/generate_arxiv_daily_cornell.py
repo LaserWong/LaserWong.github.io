@@ -2,6 +2,7 @@
 
 import argparse
 import datetime as dt
+from arxiv_listing import ListingSource, new_york_today, validate_snapshot, write_source
 import json
 import os
 import re
@@ -760,7 +761,7 @@ def write_archive(output_root: Path) -> None:
     entries: list[dict[str, Any]] = []
     for date_dir in sorted((item for item in output_root.iterdir() if item.is_dir()), reverse=True):
         papers_path = date_dir / "papers.json"
-        if not papers_path.exists():
+        if not papers_path.exists() or not (date_dir / "index.html").exists():
             continue
         papers = json.loads(papers_path.read_text(encoding="utf-8-sig"))
         categories = sorted({paper["category"] for paper in papers})
@@ -773,7 +774,7 @@ def write_archive(output_root: Path) -> None:
 
 
 
-def generate(date_str: str | None = None) -> Path:
+def generate(date_str: str | None = None, *, source_snapshot: dict[str, Any] | None = None) -> Path:
     config = load_config()
     categories = config.get("categories", CATEGORY_ORDER)
     max_featured_authors = int(config.get("max_featured_authors", 6))
@@ -783,20 +784,17 @@ def generate(date_str: str | None = None) -> Path:
     openai_max_output_tokens = int(config.get("openai_max_output_tokens", DEFAULT_OPENAI_MAX_OUTPUT_TOKENS))
     openai_timeout_seconds = int(config.get("openai_timeout_seconds", DEFAULT_OPENAI_TIMEOUT_SECONDS))
     openai_reasoning_effort = str(config.get("openai_reasoning_effort", DEFAULT_OPENAI_REASONING_EFFORT))
-    date_value = dt.date.fromisoformat(date_str) if date_str else dt.date.today()
+    date_value = dt.date.fromisoformat(date_str) if date_str else new_york_today()
     output_root = ROOT / config.get("output_root", "output")
     output_root.mkdir(parents=True, exist_ok=True)
     day_dir = output_root / date_value.isoformat()
     day_dir.mkdir(parents=True, exist_ok=True)
 
     log(f"[1/6] Preparing digest for {date_value.isoformat()}")
-    fetched: list[dict[str, Any]] = []
-    for index, category in enumerate(categories, start=1):
-        log(f"[2/6] Fetching category {index}/{len(categories)}: {category}")
-        html_text = fetch_text(f"https://arxiv.org/list/{category}/new")
-        category_papers = parse_new_submissions(category, html_text)
-        fetched.extend(category_papers)
-        log(f"      collected {len(category_papers)} submissions from {category}")
+    if source_snapshot is None:
+        source_snapshot = ListingSource(fetch_text, log).snapshot(date_value.isoformat(), categories, parse_new_submissions)
+    validate_snapshot(source_snapshot, date_value.isoformat(), categories)
+    fetched = source_snapshot["papers"]
 
     log(f"[3/6] Filtering and ranking {len(fetched)} submissions")
     summary_mode = "codex" if enable_openai_summary and openai_api_key else "local fallback"
@@ -830,6 +828,7 @@ def generate(date_str: str | None = None) -> Path:
     log(f"[5/6] Writing files into {day_dir}")
     (day_dir / "papers.json").write_text(json.dumps(papers, ensure_ascii=False, indent=2), encoding="utf-8-sig")
     (day_dir / "index.html").write_text(build_daily_html(date_value.isoformat(), papers), encoding="utf-8-sig")
+    write_source(day_dir, source_snapshot)
 
     log("[6/6] Updating archive pages")
     write_archive(output_root)

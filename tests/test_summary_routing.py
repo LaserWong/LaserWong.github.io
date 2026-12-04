@@ -372,7 +372,7 @@ class GenerationTests(ContextTestCase):
             loader.get.return_value = {"text": "PRIVATE_FULLTEXT_BODY_SENTINEL", "status": "ok", "source": "html", "url": "https://arxiv.org/html/test", "pages": 0}
             self.enterContext(patch.object(daily, "FullTextLoader", return_value=loader))
             self.enterContext(patch.object(daily, "load_openai_api_key", return_value="test-key"))
-            self.enterContext(patch.object(daily, "fetch_text", return_value="html"))
+            self.enterContext(patch.object(daily, "fetch_text", return_value='<h3>Showing new listings for Thursday, 29 October 2026</h3><h3>New submissions (showing 1 of 1 entries)</h3>'))
             self.enterContext(patch.object(daily, "parse_new_submissions", return_value=[PAPER]))
             self.enterContext(patch.object(daily, "fetch_authors", return_value=[]))
             post = self.enterContext(patch.object(daily, "post_json", return_value=response()))

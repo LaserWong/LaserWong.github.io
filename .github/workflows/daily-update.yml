@@ -10,6 +10,10 @@ on:
           - both
           - original
         default: both
+      date:
+        description: 'Optional announcement date to recover (YYYY-MM-DD); completed content is preserved'
+        type: string
+        required: false
   push:
     branches:
       - main
@@ -20,7 +24,10 @@ on:
       - 'arxiv_daily_cornell_config.json'
       - 'requirements.txt'
   schedule:
-    - cron: '17 4-14 * * 1-5'
+    - cron: '23 0-9 * * 1-5'
+      timezone: America/New_York
+    - cron: '43 11,14,17 * * 1-5'
+      timezone: America/New_York
 
 permissions:
   contents: write
@@ -32,12 +39,15 @@ concurrency:
 jobs:
   update-digest:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          ref: main
 
-      - name: Check New York weekday window and daily freshness
+      - name: Check New York weekday
         id: gate
         shell: bash
         run: |
@@ -47,17 +57,10 @@ jobs:
           fi
 
           local_weekday="$(TZ=America/New_York date +%u)"
-          local_date="$(TZ=America/New_York date +%F)"
 
           if [ "$local_weekday" -gt 5 ]; then
             echo "should_run=false" >> "$GITHUB_OUTPUT"
             echo "Skipping weekend run at $(TZ=America/New_York date)"
-            exit 0
-          fi
-
-          if [ -f "arxiv_daily/$local_date/index.html" ] && [ -f "arxiv_daily_cornell/$local_date/index.html" ]; then
-            echo "should_run=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping because both archives already exist for $local_date"
             exit 0
           fi
 
@@ -79,22 +82,27 @@ jobs:
         if: steps.gate.outputs.should_run == 'true'
         run: python -m unittest discover -s tests -v
 
-      - name: Generate both archives
+      - name: Recover missing announced dates and update latest
+        id: generate
         if: steps.gate.outputs.should_run == 'true'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || secrets.GPTAPI_KY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-        run: python -u tools/generate_arxiv_portal.py --archive "${{ inputs.archive || 'both' }}"
-      - name: Commit updated output
-        if: steps.gate.outputs.should_run == 'true'
+          TARGET_ARCHIVE: ${{ inputs.archive || 'both' }}
+          TARGET_DATE: ${{ inputs.date }}
+        run: python -u tools/sync_arxiv_daily.py --archive "$TARGET_ARCHIVE" --date "$TARGET_DATE"
+      - name: Commit completed output even if another archive failed
+        if: always() && steps.gate.outputs.should_run == 'true' && (steps.generate.outcome == 'success' || steps.generate.outcome == 'failure')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add arxiv_daily arxiv_daily_cornell index.html .nojekyll
+          python tools/sync_arxiv_daily.py --stage-completed
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
           fi
           git commit -m "Update arXiv daily archives"
+          git fetch origin main
+          git rebase origin/main
           git push
 
