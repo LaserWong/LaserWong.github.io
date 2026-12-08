@@ -91,6 +91,22 @@ class ListingSource:
                 return sorted(dates)
         raise ValueError("Recent announcement inventory exceeded pagination limit")
 
+    def announcement_dates(self, categories):
+        dates = set(self.recent_dates())
+        self.log(f"[source] Latest /recent announcement: {max(dates, default='none')}")
+        for category in dict.fromkeys(categories):
+            try:
+                date = listing_date(self.get(f"https://arxiv.org/list/{category}/new"))
+            except Exception as exc:
+                self.log(f"[source] {category} /new date check failed ({type(exc).__name__}); "
+                         "any pending batch still requires full source validation")
+                continue
+            self.log(f"[source] {category} /new announcement: {date}")
+            # /new and /recent can refresh at different times. Either dated
+            # source can discover a batch; snapshot() still validates each one.
+            dates.add(date)
+        return sorted(dates)
+
     def historical_rows(self, category, date):
         rows = {}
         urls = []

@@ -1,5 +1,6 @@
 import datetime as dt
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -120,6 +121,22 @@ class ListingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 listing.validate_snapshot(snapshot, date, cats)
 
+    def test_new_feed_discovers_today_when_recent_is_stale(self):
+        source = listing.ListingSource(Mock(return_value=new()), log=Mock())
+        with patch.object(source, 'recent_dates', return_value=['2026-12-03']):
+            self.assertEqual(source.announcement_dates(['cond-mat', 'quant-ph', 'cond-mat']),
+                             ['2026-12-03', '2026-12-04'])
+        self.assertEqual(source.fetch.call_count, 2)
+        source.snapshot('2026-12-04', ['cond-mat'], original.parse_new_submissions)
+        self.assertEqual(source.fetch.call_count, 2)
+
+    def test_recent_dates_retained_when_new_is_stale_or_unavailable(self):
+        source = listing.ListingSource(Mock(side_effect=[new(), ValueError('unavailable')]), log=Mock())
+        with patch.object(source, 'recent_dates', return_value=['2026-12-04', '2026-12-07']):
+            self.assertEqual(source.announcement_dates(['cond-mat', 'cs']),
+                             ['2026-12-04', '2026-12-07'])
+        self.assertTrue(any('failed' in call.args[0] for call in source.log.call_args_list))
+
 
 class SyncTests(unittest.TestCase):
     def test_only_real_announced_weekdays_within_window(self):
@@ -148,20 +165,52 @@ class SyncTests(unittest.TestCase):
                                     parse_new_submissions=Mock(), generate=Mock(), log=Mock())
                     for slug in ['original', 'kim']]
             source = Mock()
-            source.recent_dates.return_value = ['2026-12-03', '2026-12-04']
+            source.announcement_dates.return_value = ['2026-12-03', '2026-12-04']
             source.snapshot.return_value = {'date': '2026-12-03', 'papers': []}
             with patch.object(syncer, 'ROOT', root), patch.object(syncer, 'original', mods[0]), \
                  patch.object(syncer, 'kim', mods[1]), patch.object(syncer.portal, 'write_home_page'):
-                syncer.sync(dt.date(2026, 12, 4), source=source)
+                report = syncer.sync(dt.date(2026, 12, 4), source=source)
+            self.assertTrue(report['target_announced'])
+            self.assertEqual([r['status'] for r in report['archives']],
+                             ['generated', 'generated', 'preserved', 'preserved'])
             for mod in mods:
                 mod.generate.assert_called_once_with(date_str='2026-12-03', source_snapshot={'date': '2026-12-03', 'papers': []})
             self.assertEqual((root / 'kim/2026-12-04/index.html').read_text(), 'unchanged')
 
     def test_no_announcement_creates_no_archive_or_api_calls(self):
-        source = Mock(); source.recent_dates.return_value = ['2026-12-02']
+        source = Mock(); source.announcement_dates.return_value = ['2026-11-20']
         with patch.object(syncer.portal, 'write_home_page'), patch.object(syncer.original, 'generate') as generate:
-            syncer.sync(dt.date(2026, 12, 4), only_date='2026-12-03', source=source)
+            report = syncer.sync(dt.date(2026, 12, 4), source=source)
         source.snapshot.assert_not_called(); generate.assert_not_called()
+        self.assertFalse(report['target_announced'])
+
+    def test_explicit_unavailable_date_fails_after_reporting(self):
+        source = Mock(); source.announcement_dates.return_value = ['2026-12-02']
+        reporter = Mock()
+        with patch.object(syncer.portal, 'write_home_page'), patch.object(syncer.original, 'generate') as generate:
+            with self.assertRaisesRegex(RuntimeError, 'Requested announcement date'):
+                syncer.sync(dt.date(2026, 12, 4), only_date='2026-12-03', source=source,
+                            report_callback=reporter)
+        source.snapshot.assert_not_called(); generate.assert_not_called()
+        self.assertFalse(reporter.call_args.args[0]['target_announced'])
+
+    def test_job_summary_distinguishes_unpublished_from_completed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = Path(tmp) / 'summary.txt'
+            report = {'target': '2026-12-08', 'latest_source': '2026-12-07',
+                      'target_announced': False,
+                      'archives': [{'date': '2026-12-07', 'archive': 'original', 'status': 'preserved'}]}
+            with patch.dict(os.environ, {'GITHUB_STEP_SUMMARY': str(summary), 'GITHUB_ACTIONS': 'true'}), \
+                 patch.object(syncer.original, 'log') as log:
+                syncer.write_job_summary(report)
+            self.assertIn('has not published that date', summary.read_text())
+            self.assertIn('0 generated, 1 preserved, 0 failed', summary.read_text())
+            self.assertTrue(any('::warning' in call.args[0] for call in log.call_args_list))
+            report['target_announced'] = True
+            with patch.dict(os.environ, {'GITHUB_STEP_SUMMARY': str(summary), 'GITHUB_ACTIONS': 'true'}), \
+                 patch.object(syncer.original, 'log') as log:
+                syncer.write_job_summary(report)
+            self.assertFalse(any('::warning' in call.args[0] for call in log.call_args_list))
 
     def test_one_failed_track_does_not_prevent_other_track_completion(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -169,14 +218,17 @@ class SyncTests(unittest.TestCase):
                                     parse_new_submissions=Mock(), generate=Mock(), log=Mock())
                     for slug in ['original', 'kim']]
             mods[0].generate.side_effect = RuntimeError('temporary failure')
-            source = Mock(); source.recent_dates.return_value = ['2026-12-03']
+            source = Mock(); source.announcement_dates.return_value = ['2026-12-03']
             source.snapshot.return_value = {'date': '2026-12-03', 'papers': []}
+            reporter = Mock()
             with patch.object(syncer, 'ROOT', Path(tmp)), patch.object(syncer, 'original', mods[0]), \
                  patch.object(syncer, 'kim', mods[1]), patch.object(syncer.portal, 'write_home_page') as home:
                 with self.assertRaisesRegex(RuntimeError, 'Incomplete archives'):
-                    syncer.sync(dt.date(2026, 12, 4), source=source)
+                    syncer.sync(dt.date(2026, 12, 4), source=source, report_callback=reporter)
             mods[1].generate.assert_called_once()
             home.assert_called_once()
+            self.assertEqual([r['status'] for r in reporter.call_args.args[0]['archives']],
+                             ['failed', 'generated'])
 
     def test_previous_archive_ids_are_not_regenerated(self):
         with tempfile.TemporaryDirectory() as tmp:
