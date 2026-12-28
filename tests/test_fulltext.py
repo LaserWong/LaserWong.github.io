@@ -161,10 +161,10 @@ class LoaderTests(unittest.TestCase):
 
 
 class DeepSeekEvidenceTests(unittest.TestCase):
-    def test_fulltext_reaches_fallback_api(self):
+    def test_fulltext_reaches_deepseek_api(self):
         value = {"choices": [{"finish_reason": "stop", "message": {"content": "1. \u4f5c\u8005\u5b8c\u6210\u8ba1\u7b97\u3002\n2. \u7ed3\u679c\u63ed\u793a\u6807\u5ea6\u3002\n3. \u53ef\u7528\u4e8e\u57fa\u51c6\u6bd4\u8f83\u3002"}}], "usage": {}}
         with patch.object(daily, "post_json", return_value=value) as post:
-            summary, _, _ = daily.summarize_with_deepseek("title", "abstract", {}, "key", "deepseek-reasoner", 8192, 180, full_text=BODY + " TAIL_RESULT")
+            summary, _, _ = daily.summarize_with_deepseek("title", "abstract", {}, "key", daily.DEFAULT_DEEPSEEK_MODEL, 8192, 180, full_text=BODY + " TAIL_RESULT")
         self.assertIsNotNone(summary)
         prompt = post.call_args.args[1]["messages"][1]["content"]
         self.assertIn("entire supplied physics paper", prompt)

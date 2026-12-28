@@ -27,13 +27,9 @@ Use this exact repository name for the personal Pages site:
 The local launcher now updates both archives and refreshes the shared landing page.
 
 ## Summary providers (original Chinese archive)
-- Primary: OpenAI `gpt-6.1-sol` via the Responses API, with `high` reasoning effort.
-- Fallback: `deepseek-reasoner` using the existing `DEEPSEEK_API_KEY`.
-- Both providers receive the same full-paper text when available and produce three Chinese sentences: work/method, technical or physical advance/results, and implications/outlook. Full-text acquisition or extraction failure automatically switches to the title and abstract, still using GPT first and DeepSeek as fallback.
-- GPT uses a strict JSON schema, rendered as three numbered sentences. The prompt targets about 256 visible tokens; `openai_max_output_tokens` also covers reasoning and JSON overhead.
-- GPT's system prompt includes the user's twelve non-defensive writing principles: state established results at their actual evidence strength, preserve necessary scope, omit unsupported caveats and defensive contrasts, and keep every sentence scientifically useful. The third sentence prioritizes the result's meaning; future directions must come from the paper. The prompt requests a final self-check within the same request. The in-memory summary cache includes the instructions so a changed prompt cannot reuse an old-style summary. The DeepSeek fallback prompt is unchanged.
-- Quota exhaustion, invalid credentials, and unavailable models disable GPT for the remainder of that run. The next run tries GPT again. Temporary rate limits and network failures receive up to three attempts, then the affected paper goes to DeepSeek.
-- If neither API succeeds, the existing local abstract-based fallback remains visibly labeled. Each paper records `summary_source`, `summary_model`, `summary_basis`, `summary_reasoning_effort`, and `fulltext_status`. Logs and each day's `usage.json` report token usage separately for each provider.
+- The Chinese digest uses [DeepSeek Chat Completions](https://api-docs.deepseek.com/) with `deepseek-flash`, thinking enabled and `high` reasoning effort. The production workflow only passes the DeepSeek credential. OpenAI summaries are disabled by default.
+- DeepSeek receives the extracted paper text when available, otherwise the title and abstract. The shared editorial instructions retain the twelve writing principles and ask for three Chinese sentences covering the work, the result and its scientific meaning. The generator renders the JSON response as three numbered lines.
+- When DeepSeek is unavailable or fails to produce a summary, the generator labels the existing abstract-based fallback. The paper metadata records the actual provider, model, reasoning effort, evidence basis and extraction status. Each day's `usage.json` reports the request and token counts. Previously generated summaries keep their original attribution.
 - The Kim Group generator and abstract display are unchanged.
 
 ### Full-paper acquisition
@@ -41,21 +37,19 @@ The local launcher now updates both archives and refreshes the shared landing pa
 - The models read extracted text, not figure pixels. Scanned PDFs, missing text pages, parse errors, timeouts and unavailable downloads fall back to the abstract. The page shows the actual evidence basis independently from the model/provider.
 - Safety limits: 25 MiB per download, 120 PDF pages, 240,000 extracted characters. Oversized documents fall back to the abstract with a recorded reason; no document is silently truncated and called full-text.
 - Full-text requests are serial and spaced at least three seconds apart. HTTP 403 or 429 suspends further full-text downloads for the run. Successful text is cached under Git-ignored `.cache/arxiv_fulltext/<date>/`; downloaded paper text is not published in the website JSON or HTML.
-- GPT has a 16,384-token output budget including reasoning, and a 300-second request timeout; the visible summary still targets approximately 256 tokens. DeepSeek has an 8,192-token budget and a 180-second timeout. Full-text reading still adds input tokens; `high` replaces `max` to reduce reasoning usage. Historical pages retain their actual reasoning-effort labels.
-- After a first-paper quota probe, up to four papers call the summary APIs concurrently (`summary_workers`). Full-text downloads remain serialized. The GPT quota/auth/model circuit is shared across workers; already in-flight requests can finish when it opens.
+- DeepSeek has an 8,192-token output budget including reasoning and a 180-second request timeout. The visible summary targets about 256 tokens.
+- After the first paper, up to four summaries run concurrently (`summary_workers`). Full-text downloads remain serialized.
 - Use `python tools/generate_arxiv_portal.py --archive original` to refresh only the Chinese archive and shared portal. Manual GitHub Actions runs expose the same `archive` choice; scheduled runs continue updating both archives. Workflow concurrency is serialized to avoid overlapping long runs.
 
 ### Local credentials
-Set `OPENAI_API_KEY` (aliases: `GPTAPI_KY`, `gptapi_ky`) or set `OPENAI_API_KEY_FILE` to a file containing only the key. Environment credentials take priority.
-Alternatively, create the Git-ignored `arxiv_daily_config.local.json` with an `openai_api_key_file` path. Relative paths are resolved from the repository root; do not put key contents in JSON configuration. This local configuration is never needed by GitHub Actions.
+Set `DEEPSEEK_API_KEY` in the local environment. Keep credentials out of configuration files and source control.
 
 ### GitHub Actions credentials
-In `LaserWong.github.io` repository Settings > Secrets and variables > Actions, add repository secret `OPENAI_API_KEY` (or `GPTAPI_KY`) and keep `DEEPSEEK_API_KEY`.
-Actions cannot access a key file on your computer. Without the OpenAI repository secret, it continues using DeepSeek. Keys are used only server-side and never embedded in HTML or committed to Git.
-API usage is billed to the corresponding API account.
+Use the `DEEPSEEK_API_KEY` Actions secret in `LaserWong.github.io`. The browser receives generated summaries only. API usage is billed to the DeepSeek account.
 
 ### Tests
 Run `python -m unittest discover -s tests -v` for offline routing, error handling, credential loading, and summary-format tests. These tests do not use API credits.
+An eligible push with `[check-deepseek]` in the head commit message also runs a live check on one short sample abstract. This check uses API credits and writes no archive files. Scheduled runs skip it.
 
 ### Selection and incremental backfill
 - The original digest checks research contributions before applying generic experimental-word exclusions. Explicit theory/numerics, proposed probes, and comparisons with published experiments can retain words such as `measurement`, `platform`, or `spectroscopy`. Reviews and reports of non-target experiments remain excluded; target quantum hardware experiments remain eligible. Selection is heuristic and exposes a reason through `selection_decision`.
@@ -82,12 +76,12 @@ Run `python -m unittest discover -s tests -v` for offline routing, error handlin
 - Date discovery also checks each selected category's `/new` header, so a stale `/recent` index cannot hide an already published new batch. The Actions summary lists generated, preserved, and failed archives and explicitly warns when the requested current date was not found. An explicitly requested manual date that is unavailable fails visibly rather than reporting a successful no-op.
 - Candidate IDs already archived on an earlier date in the same track are skipped and recorded in the source audit. This avoids paying for or reposting a paper that moves between dated listings after a revision or metadata change.
 - Before any summary API calls, each category's `/new` announcement date and entry count are checked. A different date triggers recovery from the dated `/recent` sections, with complete pagination and batched arXiv API abstracts. Cross-lists stay excluded as in the existing new-submission selection. A later v2 does not discard a paper listed in the original announcement batch. Incomplete or unavailable source data aborts that archive instead of being relabeled as today's content.
-- Each new archive records its announcement date, candidate IDs, and source URLs in `source.json`. The GPT/DeepSeek routing, editorial prompts, and Kim Group selection/display rules are unchanged.
+- Each new archive records its announcement date, candidate IDs, and source URLs in `source.json`.
 - Successfully completed archives are committed even if another missing archive fails. Subsequent runs retry the incomplete track without paying again for completed days. GitHub schedule delivery itself can still be delayed; recovery covers the recent-list window rather than guaranteeing an exact delivery time.
 - Queued jobs check out the latest `main` when execution starts, so an older scheduled event sees archives committed by earlier jobs. Output commits rebase onto current `main` before a normal push; conflicts fail visibly without forcing an overwrite.
 - Manual Actions runs accept an optional `date` (`YYYY-MM-DD`) within the recent window and the existing `archive` choice. They also preserve completed content. For an intentional full regeneration, use the generator directly; for omitted-paper additions use the append-only mode described above.
 
 ## Notes
-- `arXiv Daily Archive` keeps the original Chinese interface with GPT-first, DeepSeek-fallback summaries.
+- `arXiv Daily Archive` keeps the original Chinese interface with DeepSeek summaries.
 - `arXiv Daily Archive_cornell` keeps the Cornell-style English filtering and ranking.
 - Automatic Python installation may require administrator / sudo permissions depending on the machine.

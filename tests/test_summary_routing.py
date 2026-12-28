@@ -350,13 +350,59 @@ class CredentialTests(ContextTestCase):
 
 
 class GenerationTests(ContextTestCase):
-    def test_committed_config_uses_sol_high_with_existing_fallbacks(self):
+    def test_committed_config_routes_fulltext_and_abstract_only_to_deepseek(self):
         config = json.loads(daily.CONFIG_PATH.read_text(encoding="utf-8-sig"))
-        self.assertEqual(config["openai_model"], "gpt-6.1-sol")
-        self.assertEqual(config["openai_reasoning_effort"], "high")
+        self.assertFalse(config["enable_openai_summary"])
         self.assertTrue(config["enable_fulltext_summary"])
         self.assertTrue(config["enable_deepseek_summary"])
-        self.assertEqual(config["deepseek_model"], "deepseek-reasoner")
+        self.assertEqual(config["deepseek_model"], "deepseek-flash")
+        self.assertEqual(config["deepseek_model"], daily.DEFAULT_DEEPSEEK_MODEL)
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(daily, "ROOT", root))
+        self.enterContext(patch.object(daily, "load_config", return_value=config))
+        self.enterContext(patch.dict(os.environ, {"DEEPSEEK_API_KEY": "ds-test", "OPENAI_API_KEY": "unused"}))
+        read_openai = self.enterContext(patch.object(daily, "load_openai_api_key"))
+        self.enterContext(patch.object(daily, "fetch_authors", return_value=[]))
+        loader = Mock()
+        loader.get.side_effect = [
+            {"text": "FULLTEXT_EVIDENCE", "status": "ok", "source": "html", "url": "", "pages": 0},
+            {"text": "", "status": "unavailable", "source": "abstract", "url": "", "pages": 0},
+        ]
+        self.enterContext(patch.object(daily, "FullTextLoader", return_value=loader))
+        fixture = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(FIELDS)}}], "usage": USAGE}
+        post = self.enterContext(patch.object(daily, "post_json", return_value=fixture))
+        snapshot = {"date": "2026-10-29", "categories": config["categories"],
+                    "papers": [PAPER, {**PAPER, "id": "test.00002", "title": "Another spin chain theory"}]}
+        with contextlib.redirect_stdout(io.StringIO()):
+            target = daily.generate(snapshot["date"], source_snapshot=snapshot)
+        read_openai.assert_not_called()
+        self.assertEqual(post.call_count, 2)
+        for i, call in enumerate(post.call_args_list):
+            endpoint, payload = call.args
+            self.assertEqual(endpoint, "https://api.deepseek.com/chat/completions")
+            self.assertEqual(call.kwargs["headers"]["Authorization"], "Bearer ds-test")
+            self.assertEqual(payload["model"], "deepseek-flash")
+            self.assertEqual(payload["thinking"], {"type": "enabled"})
+            self.assertEqual(payload["reasoning_effort"], "high")
+            self.assertEqual(payload["response_format"], {"type": "json_object"})
+            self.assertIn("check all twelve rules", payload["messages"][0]["content"])
+            self.assertEqual("FULLTEXT_EVIDENCE" in payload["messages"][1]["content"], i == 0)
+        papers = json.loads(target.with_name("papers.json").read_text(encoding="utf-8-sig"))
+        self.assertEqual([p["summary_basis"] for p in papers], ["fulltext", "abstract"])
+        for paper in papers:
+            self.assertEqual(paper["summary_source"], "deepseek")
+            self.assertEqual(paper["summary_model"], "deepseek-flash")
+            self.assertEqual(paper["summary"], SUMMARY)
+            self.assertEqual(paper["openai_status"], "disabled")
+        usage = json.loads(target.with_name("usage.json").read_text(encoding="utf-8"))
+        self.assertEqual(usage["usage"]["openai_requests"], 0)
+        self.assertEqual(usage["usage"]["successes"], 2)
+        self.assertNotIn("openai_model", usage)
+        self.assertEqual(usage["deepseek_model"], "deepseek-flash")
+        html = target.read_text(encoding="utf-8-sig")
+        self.assertNotIn("FULLTEXT_EVIDENCE", html)
+        self.assertNotIn("ds-test", html)
+        self.assertNotIn("GPT-6.1 Sol", html)
 
     def test_generate_writes_gpt_metadata_without_touching_kim_archive(self):
         with tempfile.TemporaryDirectory() as folder:

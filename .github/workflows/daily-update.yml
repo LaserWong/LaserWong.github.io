@@ -93,11 +93,32 @@ jobs:
         if: steps.gate.outputs.should_run == 'true'
         run: python -m unittest discover -s tests -v
 
+      - name: Verify DeepSeek with one sample abstract
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[check-deepseek]')
+        working-directory: tools
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          import generate_arxiv_daily as daily
+
+          config = daily.load_config()
+          summary, usage, status = daily.summarize_with_deepseek_once(
+              title="Ground state of a two-spin Heisenberg dimer",
+              abstract="We diagonalize the antiferromagnetic spin-1/2 dimer. A singlet ground state is separated from the triplet by the exchange energy J.",
+              api_key=os.environ["DEEPSEEK_API_KEY"].strip(), model=config["deepseek_model"],
+              max_tokens=config["deepseek_max_tokens"], timeout_seconds=config["deepseek_timeout_seconds"],
+          )
+          if not summary or len(summary.splitlines()) != 3:
+              raise SystemExit(f"DeepSeek summary check failed ({status})")
+          print(f"Verified {config['deepseek_model']} with three lines, {usage['total_tokens']} tokens")
+          PY
+
       - name: Recover missing announced dates and update latest
         id: generate
         if: steps.gate.outputs.should_run == 'true'
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || secrets.GPTAPI_KY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           TARGET_ARCHIVE: ${{ inputs.archive || 'both' }}
           TARGET_DATE: ${{ inputs.date }}
