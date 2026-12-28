@@ -10,8 +10,8 @@
     .hero { padding: 30px; border-radius: 28px; background: rgba(255,255,255,.88); border: 1px solid rgba(61,46,32,.14); box-shadow: 0 14px 28px rgba(54,32,16,.08); }
     h1 { margin: 0 0 10px; font-size: clamp(36px, 5vw, 56px); line-height: 1.02; letter-spacing: -.03em; }
     .hero p { margin: 0; max-width: 860px; line-height: 1.7; color: #6b5d52; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-top: 24px; }
-    .card { padding: 22px; border-radius: 24px; background: rgba(255,255,255,.9); border: 1px solid rgba(61,46,32,.14); box-shadow: 0 12px 26px rgba(54,32,16,.06); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 18px; margin-top: 24px; }
+    .card { display: flex; flex-direction: column; align-items: flex-start; padding: 22px; border-radius: 24px; background: rgba(255,255,255,.9); border: 1px solid rgba(61,46,32,.14); box-shadow: 0 12px 26px rgba(54,32,16,.06); }
     .eyebrow { display: inline-flex; padding: 8px 12px; border-radius: 999px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #6b5d52; background: rgba(45,36,29,.06); }
     .card h2 { margin: 16px 0 10px; font-size: 30px; line-height: 1.08; }
     .card h2 a { color: inherit; text-decoration: none; }
@@ -19,7 +19,7 @@
     .card p { margin: 0; line-height: 1.72; color: #6b5d52; }
     .meta { margin-top: 16px; color: #40342b; line-height: 1.65; }
     .empty { margin-top: 16px; color: #8c7b6d; }
-    .actions { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .actions { margin-top: auto; padding-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
     .button { display: inline-block; padding: 11px 15px; border-radius: 999px; background: #8f3d2e; color: #fff; text-decoration: none; }
   </style>
 </head>
@@ -27,7 +27,7 @@
   <div class="shell">
     <section class="hero">
       <h1>ArXiv Daily Portal</h1>
-      <p>This landing page hosts two parallel daily arXiv digests. Use <strong>arXiv Daily Archive</strong> for the original Chinese theory / numerical digest, and <strong>arXiv Daily Archive (Kim Group)</strong> for the Kim Group English AI, quantum, and CMT selection.</p>
+      <p>Browse the daily arXiv digest in Chinese or the Kim Group selection in English. <strong>XW Chat</strong> is a private research workspace.</p>
     </section>
     <section class="grid"><article class="card">
   <div class="eyebrow">arXiv Daily Archive</div>
@@ -42,6 +42,13 @@
   <p>English digest prioritizing AI for physics, quantum computation / simulation, quantum information, and CMT theory / computation across cond-mat, quant-ph, and cs.</p>
   <div class="meta">Latest: <strong>2026-12-25</strong> · 167 papers · cond-mat, cs, quant-ph.</div>
   <div class="actions"><a class="button" href="./arxiv_daily_cornell/index.html">Open archive</a></div>
+</article>
+<article class="card">
+  <div class="eyebrow">Private workspace</div>
+  <h2><a href="./chat/">XW Chat</a></h2>
+  <p>Choose a GPT model to discuss a paper, work through a derivation, review code, or edit a draft.</p>
+  <div class="meta">Owner sign-in and password required.</div>
+  <div class="actions"><a class="button" href="./chat/">Open chat</a></div>
 </article></section>
   </div>
 </body>
