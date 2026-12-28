@@ -1,23 +1,92 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="refresh" content="0; url=https://laserwong-chat.greation32.chatgpt.site/login">
-  <title>XW Chat | ArXiv Daily Portal</title>
-  <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fbf7f0; color: #2c221b; font-family: "Aptos", "Segoe UI", Arial, sans-serif; }
-    main { text-align: center; padding: 2rem; }
-    a { color: #8f3d2e; }
-  </style>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://laserwong-chat.greation32.chatgpt.site/api/; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>进入 XW Chat</title>
+<link rel="icon" href="./icon.svg">
+<link id="gateStyle" rel="stylesheet" href="./gate.css">
+<link id="chatStyle" rel="stylesheet" href="./chat.css" media="not all">
+<script defer src="./text.js"></script>
+<script defer src="./math.js"></script>
+<script defer src="./chat.js"></script>
 </head>
 <body>
-  <main>
-    <h1>XW Chat</h1>
-    <p><a href="https://laserwong-chat.greation32.chatgpt.site/login" rel="noreferrer">Continue to private sign-in</a></p>
-    <p><a href="../">Return to the arXiv portal</a></p>
-  </main>
-</body>
-</html>
+<main>
+  <img src="./icon.svg" width="54" height="54" alt="">
+  <h1>XW Chat</h1>
+  <p>输入访问密码，进入私人对话。</p>
+  <form id="unlock" method="post">
+    <label for="entry">访问密码</label>
+    <div class="box">
+      <input id="entry" type="password" required autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="128" placeholder="输入密码" autofocus>
+      <button type="button" id="reveal" aria-label="显示密码" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12q4-7.7 10-7.7T22 12q-4 7.7-10 7.7T2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M3 3l18 18"/>
+        </svg>
+      </button>
+    </div>
+    <div id="status" role="alert"></div>
+    <button type="submit">进入对话</button>
+  </form>
+  <a href="../">返回 arXiv Daily Portal</a>
+</main>
+<template id="chatTemplate">
+<div id="frame">
+<button id="shade" aria-label="收起侧栏" tabindex="-1"></button>
+<aside id="side" aria-label="对话管理">
+  <div class="brand"><img src="./icon.svg" width="34" height="34" alt="">XW Chat<button class="icon" id="hide" aria-label="收起侧栏" title="收起侧栏" data-icon="panel"></button></div>
+  <button class="new" id="new"><i data-icon="plus"></i>新对话<kbd>Ctrl K</kbd></button>
+  <label class="search"><i data-icon="search"></i><input id="search" placeholder="搜索对话" aria-label="搜索对话" type="search"></label>
+  <div class="heading">最近对话</div>
+  <div id="history"></div>
+  <div class="profile"><a href="../" title="返回 arXiv Daily Portal"><span class="initials">XW</span><div><b>Xiao Wang</b><small>arXiv Daily Portal</small></div><i data-icon="home"></i></a></div>
+</aside>
+<main>
+<header>
+  <button id="show" class="icon" data-icon="panel" aria-label="展开侧栏" title="展开侧栏"></button>
+  <span id="title">新对话</span>
+  <button class="private" id="privacy"><i data-icon="lock"></i>密码访问</button>
+  <button class="icon" id="logout" title="锁定对话" aria-label="锁定对话" data-icon="logout"></button>
+  <button class="icon" id="theme" title="切换外观" aria-label="切换外观" data-icon="moon"></button>
+  <button class="icon" id="newsmall" title="新对话" aria-label="新对话" data-icon="edit"></button>
+</header>
+<div id="scroll">
+  <div id="log" class="wrap" aria-label="对话内容"></div>
+</div>
+<div id="dock">
+  <div class="wrap">
+    <div id="welcome">
+      <svg id="figure" viewBox="0 0 196 104" aria-hidden="true"></svg>
+      <h1>今天想研究什么？</h1>
+    </div>
+    <form id="composer">
+      <textarea id="prompt" aria-label="输入问题" rows="2" maxlength="12000" placeholder="输入问题，或粘贴一段文字…" required></textarea>
+      <div class="toolbar">
+        <div id="picker">
+          <button type="button" id="choice" aria-haspopup="menu" aria-expanded="false"><i data-icon="layers"></i><b id="model">选择模型</b><i data-icon="chevron"></i></button>
+          <div id="models" role="menu" aria-label="选择模型" hidden></div>
+        </div>
+        <span id="length"></span>
+        <button type="submit" id="send" title="发送" aria-label="发送" data-icon="send" disabled></button>
+      </div>
+    </form>
+    <div id="prompts">
+      <button data-icon="book" data-prefix="请帮我梳理下面这篇论文的研究问题、主要结果和局限性。"><span>解读论文</span></button>
+      <button data-icon="sigma" data-prefix="请给出下面这个问题的详细公式推导，注明各步假设。"><span>推导公式</span></button>
+      <button data-icon="code" data-prefix="请帮我检查下面的代码，解释问题并给出修改建议。"><span>检查代码</span></button>
+      <button data-icon="pen" data-prefix="请用自然、简洁的学术英语润色下文，保持原意和数学符号。"><span>润色英文</span></button>
+    </div>
+    <div id="config" role="status" hidden><i data-icon="info"></i><span id="notice"></span><button id="check">重新检查</button></div>
+    <div id="hint">Enter 发送 <span>·</span> Shift + Enter 换行</div>
+  </div>
+</div>
+<div id="toast" role="status" hidden></div>
+</main>
+</div>
+<dialog id="dialog"><h2 id="heading"></h2><p id="body"></p><div class="opts"><button id="cancel">取消</button><button id="ok">知道了</button></div></dialog>
+</template>
+</body></html>
