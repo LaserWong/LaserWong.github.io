@@ -83,7 +83,7 @@ def build_home_html() -> str:
   <div class="eyebrow">Private workspace</div>
   <h2><a href="./chat/">XW Chat</a></h2>
   <p>Choose a GPT model to discuss a paper, work through a derivation, review code, or edit a draft.</p>
-  <div class="meta">Owner sign-in and password required.</div>
+  <div class="meta">Password required.</div>
   <div class="actions"><a class="button" href="./chat/">Open chat</a></div>
 </article>'''
     )
